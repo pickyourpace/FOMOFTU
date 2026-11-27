@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick Your Pace at FTU! — Nền tảng định hướng ngoại khóa FTU HCMC</title>
+  <!-- Google Fonts hỗ trợ tiếng Việt sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            ftu: {
+              red: '#9E1B1E',
+              crimson: '#B91C1C',
+              dark: '#7F1D1D',
+              light: '#FEF2F2',
+              accent: '#DC2626',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E1B1E;
+    }
+    .tab-fade {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Range slider styling */
+    input[type=range] {
+      accent-color: #9E1B1E;
+    }
+
+    .auth-input { width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:11px 13px; font-size:13px; outline:none; background:#fff; transition:border-color .15s, box-shadow .15s; }
+    .auth-input:focus { border-color:#9E1B1E; box-shadow:0 0 0 3px rgba(158,27,30,.10); }
+    .account-avatar { width:42px; height:42px; border-radius:9999px; object-fit:cover; background:#FEF2F2; border:1px solid #fecaca; }
+    .account-avatar-large { width:92px; height:92px; border-radius:9999px; object-fit:cover; background:#FEF2F2; border:3px solid white; box-shadow:0 0 0 1px #fecaca; }
+    .auth-tab-active { background:#9E1B1E !important; color:#fff !important; box-shadow:0 4px 10px rgba(127,29,29,.15); }
+    .account-menu-item { width:100%; display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; text-align:left; font-size:13px; font-weight:600; color:#334155; }
+    .account-menu-item:hover { background:#FEF2F2; color:#9E1B1E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ACCOUNT AUTHENTICATION GATE -->
+  <div id="auth-gate" class="fixed inset-0 z-[100] overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-5xl bg-white rounded-3xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
+      <div class="hidden md:flex flex-col justify-between p-9 bg-gradient-to-br from-red-950 via-ftu-red to-red-700 text-white relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-white/10"></div>
+        <div class="absolute right-10 top-24 w-36 h-36 rounded-full bg-white/5"></div>
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-white p-1.5 flex items-center justify-center">
+            <img src="https://htqt.ftu.edu.vn/wp-content/uploads/2021/06/cropped-FTU-logo.png" alt="FTU" class="w-full h-full object-contain" onerror="this.style.display='none'">
+          </div>
+          <div><p class="font-extrabold tracking-tight text-lg">Pick Your Pace</p><p class="text-xs text-red-100">FTU HCMC • FTU2</p></div>
+        </div>
+        <div class="relative z-10 space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-300"></span> Your pace, your journey</span>
+          <h1 class="text-3xl font-extrabold leading-tight">Chọn hoạt động phù hợp. Phát triển theo nhịp độ của bạn.</h1>
+          <p class="text-sm text-red-100 leading-relaxed">Đăng nhập để quản lý hồ sơ cá nhân, lưu hoạt động yêu thích và theo dõi lịch trình ngoại khóa tại FTU.</p>
+        </div>
+        <p class="relative z-10 text-xs text-red-100">Pick Your Pace at FTU! • Nhóm 5 FTU HCMC</p>
+      </div>
+      <div class="p-6 sm:p-9">
+        <div class="md:hidden flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-full bg-white border border-red-100 p-1"><img src="https://htqt.ftu.edu.vn/wp-content/uploads/2021/06/cropped-FTU-logo.png" alt="FTU" class="w-full h-full object-contain"></div>
+          <div><p class="font-extrabold text-slate-900">Pick Your Pace</p><p class="text-[11px] text-slate-500">FTU HCMC • FTU2</p></div>
+        </div>
+        <div class="flex items-center justify-between gap-3 mb-6">
+          <div><p class="text-xs font-bold text-ftu-red uppercase tracking-wider">Welcome</p><h2 class="text-2xl font-extrabold text-slate-900" id="auth-heading">Đăng nhập</h2></div>
+          <span class="px-3 py-1 rounded-full bg-ftu-light text-ftu-red border border-red-100 text-[11px] font-bold">FTU2</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 mb-5">
+          <button type="button" id="auth-tab-login" onclick="showAuthMode('login')" class="auth-tab-active py-2.5 rounded-lg text-sm font-bold">Đăng nhập</button>
+          <button type="button" id="auth-tab-register" onclick="showAuthMode('register')" class="py-2.5 rounded-lg text-sm font-bold text-slate-600">Tạo tài khoản</button>
+        </div>
+        <div id="auth-status" role="alert" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div><label for="login-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email</label><input id="login-email" class="auth-input" type="email" autocomplete="username" placeholder="name@example.com" required></div>
+          <div><label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu</label><input id="login-password" class="auth-input" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required></div>
+          <button id="login-submit" type="submit" class="w-full py-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm shadow-md transition-colors">Đăng nhập</button>
+          <p class="text-center text-xs text-slate-500">Chưa có tài khoản? <button type="button" onclick="showAuthMode('register')" class="font-bold text-ftu-red hover:underline">Đăng ký ngay</button></p>
+        </form>
+        <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-3">
+          <div><label for="register-name" class="block text-xs font-bold text-slate-700 mb-1.5">Họ và tên</label><input id="register-name" class="auth-input" type="text" maxlength="70" autocomplete="name" placeholder="Nguyễn Văn A" required></div>
+          <div><label for="register-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email</label><input id="register-email" class="auth-input" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com" required></div>
+          <div><label for="register-password" class="block text-xs font-bold text-slate-700 mb-1.5">Mật khẩu (ít nhất 8 ký tự)</label><input id="register-password" class="auth-input" type="password" minlength="8" autocomplete="new-password" placeholder="Tạo mật khẩu" required></div>
+          <div><label for="register-confirm" class="block text-xs font-bold text-slate-700 mb-1.5">Xác nhận mật khẩu</label><input id="register-confirm" class="auth-input" type="password" minlength="8" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required></div>
+          <button id="register-submit" type="submit" class="w-full py-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm shadow-md transition-colors">Tạo tài khoản</button>
+          <p class="text-center text-xs text-slate-500">Đã có tài khoản? <button type="button" onclick="showAuthMode('login')" class="font-bold text-ftu-red hover:underline">Đăng nhập</button></p>
+        </form>
+        <div class="mt-6 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] leading-relaxed text-amber-900">
+          <strong>Lưu ý về bản thử nghiệm:</strong> Tài khoản hiện được lưu trên trình duyệt và thiết bị đang sử dụng. Đây là bản demo Frontend, chưa có máy chủ xác thực an toàn hoặc đồng bộ giữa nhiều thiết bị. Không sử dụng mật khẩu quan trọng hay mật khẩu đang dùng ở dịch vụ khác.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('hub')">
+          <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0 ring-1 ring-red-100 shadow-sm">
+            <img
+              src="https://htqt.ftu.edu.vn/wp-content/uploads/2021/06/cropped-FTU-logo.png"
+              alt="Logo Trường Đại học Ngoại thương – Foreign Trade University"
+              class="w-full h-full object-contain"
+              loading="eager"
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null; this.src='https://career.gpo.vn/uploads/images/310632/images/gpo-ngoai-thuong.jpg';"
+            >
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900">Pick Your Pace</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-ftu-light text-ftu-red border border-red-200">FTU2</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Chọn nhịp độ riêng • Nói không với FOMO</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center space-x-1 bg-slate-100 p-1 rounded-xl">
+          <button onclick="switchTab('hub')" id="nav-hub" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-ftu-red shadow-sm">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Kênh thông tin</span>
+          </button>
+          <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>Hồ sơ cá nhân</span>
+          </button>
+          <button onclick="switchTab('cart')" id="nav-cart" class="nav-btn relative flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Giỏ hoạt động</span>
+            <span id="cart-badge" class="ml-0.5 px-1.5 py-0.2 text-xs font-bold bg-ftu-red text-white rounded-full">2</span>
+          </button>
+          <button onclick="switchTab('schedule')" id="nav-schedule" class="nav-btn relative flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+            <span>Lịch trình & Cảnh báo</span>
+            <span id="schedule-alert-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+          </button>
+        </nav>
+
+        <!-- Right Quick Status -->
+        <div class="relative flex items-center gap-2 sm:gap-3">
+          <div class="hidden lg:flex flex-col items-end">
+            <span class="text-xs font-bold text-slate-800" id="header-user-name">Minh Anh • K63 KTĐN</span>
+            <span class="text-[11px] text-ftu-red font-medium" id="header-pace-summary">Nhịp độ: 5/6 giờ tuần này</span>
+          </div>
+          <div class="relative">
+            <button id="account-menu-trigger" type="button" onclick="toggleAccountMenu()" aria-label="Mở menu tài khoản" aria-expanded="false" class="flex items-center gap-2 p-1.5 pr-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors">
+              <span class="w-9 h-9 rounded-full bg-ftu-light border border-red-100 overflow-hidden flex items-center justify-center shrink-0">
+                <img id="header-avatar" class="hidden w-full h-full object-cover" alt="Ảnh đại diện">
+                <span id="header-avatar-initials" class="text-ftu-red font-extrabold text-xs">PY</span>
+              </span>
+              <span id="header-account-name" class="hidden sm:block max-w-[110px] truncate text-xs font-bold text-slate-700">Tài khoản</span>
+              <i data-lucide="chevron-down" class="hidden sm:block w-4 h-4 text-slate-400"></i>
+            </button>
+            <div id="account-dropdown" class="hidden absolute right-0 top-full mt-2 w-56 p-2 rounded-2xl bg-white border border-slate-200 shadow-xl z-50">
+              <div class="px-3 py-2 border-b border-slate-100 mb-1"><p id="account-dropdown-name" class="text-sm font-extrabold text-slate-900 truncate">Tài khoản</p><p id="account-dropdown-email" class="text-[11px] text-slate-500 truncate"></p></div>
+              <button type="button" class="account-menu-item" onclick="switchTab('account'); closeAccountMenu();"><i data-lucide="user-round-cog" class="w-4 h-4"></i> Chỉnh sửa tài khoản</button>
+              <button type="button" class="account-menu-item text-red-700 hover:bg-red-50" onclick="logout()"><i data-lucide="log-out" class="w-4 h-4"></i> Đăng xuất</button>
+            </div>
+          </div>
+          <button onclick="openClubLibraryModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 bg-ftu-light text-ftu-red hover:bg-red-100 text-xs font-bold transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Thư viện CLB</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom/Secondary Nav -->
+    <div class="flex md:hidden border-t border-slate-100 bg-white px-2 py-1.5 justify-around">
+      <button onclick="switchTab('hub')" id="m-nav-hub" class="m-nav-btn flex flex-col items-center py-1 px-2 text-ftu-red font-bold text-[11px]">
+        <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i>
+        <span>Khám phá</span>
+      </button>
+      <button onclick="switchTab('profile')" id="m-nav-profile" class="m-nav-btn flex flex-col items-center py-1 px-2 text-slate-500 font-medium text-[11px]">
+        <i data-lucide="user-check" class="w-4 h-4 mb-0.5"></i>
+        <span>Hồ sơ</span>
+      </button>
+      <button onclick="switchTab('cart')" id="m-nav-cart" class="m-nav-btn relative flex flex-col items-center py-1 px-2 text-slate-500 font-medium text-[11px]">
+        <i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5"></i>
+        <span>Giỏ hàng (<span id="m-cart-badge">2</span>)</span>
+      </button>
+      <button onclick="switchTab('schedule')" id="m-nav-schedule" class="m-nav-btn flex flex-col items-center py-1 px-2 text-slate-500 font-medium text-[11px]">
+        <i data-lucide="calendar-clock" class="w-4 h-4 mb-0.5"></i>
+        <span>Lịch trình</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: TRANG CHỦ & KÊNH THÔNG TIN TẬP TRUNG (CENTRALIZED INFO HUB)  -->
+    <!-- =================================================================== -->
+    <section id="tab-hub" class="tab-content tab-fade space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-ftu-dark via-ftu-red to-red-700 text-white p-6 sm:p-8 shadow-lg">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Cập nhật Học kỳ I • Dành riêng cho sinh viên FTU HCMC</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            Đừng chạy theo đám đông — Hãy chọn hoạt động đúng với nhịp độ của bạn!
+          </h1>
+          <p class="text-sm sm:text-base text-red-100 leading-relaxed">
+            Toàn bộ thông tin Workshop, cuộc thi giải Case và CLB tại FTU2 được chuẩn hóa trong 1 phút đọc, kèm chỉ số <strong class="text-white">% Phù hợp</strong> dựa trên hồ sơ năng lực của chính bạn.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="switchTab('profile')" class="px-4 py-2.5 rounded-xl bg-white text-ftu-red font-bold text-sm hover:bg-red-50 transition-all shadow-sm flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4 h-4"></i>
+              <span>Tùy chỉnh Hồ sơ định hướng</span>
+            </button>
+            <button onclick="openClubLibraryModal()" class="px-4 py-2.5 rounded-xl bg-red-900/50 hover:bg-red-900/70 border border-white/25 text-white font-semibold text-sm transition-all flex items-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4"></i>
+              <span>Khám phá 15+ CLB FTU2</span>
+            </button>
+          </div>
+        </div>
+        <!-- Decorative circles -->
+        <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-white/10 pointer-events-none"></div>
+        <div class="absolute right-24 -top-12 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
+      </div>
+
+      <!-- Smart Search & Filter Bar -->
+      <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Search input -->
+          <div class="md:col-span-5 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="hub-search" oninput="renderHubEvents()" placeholder="Tìm tên cuộc thi, CLB (BEC, FSC, LSC...), kỹ năng..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-ftu-red focus:ring-2 focus:ring-red-100">
+          </div>
+          <!-- Type filter -->
+          <div class="md:col-span-3">
+            <select id="hub-filter-type" onchange="renderHubEvents()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-ftu-red bg-white">
+              <option value="ALL">Loại hình: Tất cả hoạt động</option>
+              <option value="Cuộc thi">Cuộc thi học thuật / Giải Case</option>
+              <option value="Workshop">Workshop kỹ năng</option>
+              <option value="Talkshow">Talkshow định hướng</option>
+              <option value="Tuyển CLB">Tuyển thành viên / CTV CLB</option>
+            </select>
+          </div>
+          <!-- Match filter -->
+          <div class="md:col-span-2">
+            <select id="hub-filter-match" onchange="renderHubEvents()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-ftu-red bg-white">
+              <option value="0">Độ phù hợp: Tất cả</option>
+              <option value="80">Từ 80% trở lên</option>
+              <option value="70">Từ 70% trở lên</option>
+            </select>
+          </div>
+          <!-- Sort filter -->
+          <div class="md:col-span-2">
+            <select id="hub-sort" onchange="renderHubEvents()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-ftu-red bg-white">
+              <option value="match">Sắp xếp: % Phù hợp nhất</option>
+              <option value="deadline">Sắp xếp: Deadline gần nhất</option>
+              <option value="light">Sắp xếp: Nhẹ thời gian nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Profile Tags Indicator -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-slate-500 font-medium">Đang cá nhân hóa theo hồ sơ:</span>
+            <span id="hub-active-tags" class="flex flex-wrap gap-1.5"></span>
+          </div>
+          <span class="text-slate-500">Hiển thị <strong id="hub-count" class="text-slate-900">0</strong> hoạt động phù hợp</span>
+        </div>
+      </div>
+
+      <!-- Event Cards Grid -->
+      <div id="hub-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: TRANG HỒ SƠ CÁ NHÂN (PERSONAL PROFILE & ONBOARDING)          -->
+    <!-- =================================================================== -->
+    <section id="tab-profile" class="tab-content tab-fade hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="user-cog" class="w-6 h-6 text-ftu-red"></i>
+            <span>Hồ sơ Định hướng & Năng lực Cá nhân</span>
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">Thiết lập "la bàn" cá nhân giúp hệ thống lọc bỏ nhiễu thông tin và tính toán chỉ số % phù hợp cho bạn.</p>
+        </div>
+        <button onclick="saveProfileAndRecalculate()" class="px-5 py-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm shadow-md shadow-red-900/20 flex items-center justify-center gap-2 transition-all">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Cập nhật Hồ sơ & Tính lại % Match</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Personality Test + Time & Exam Schedule -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- 1. Personality & Workstyle Quiz -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">01</span>
+                <span>Trắc nghiệm Tính cách & Phong cách làm việc</span>
+              </h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" id="personality-badge">Người Chiến lược Phân tích</span>
+            </div>
+            <p class="text-xs text-slate-500">Chọn phương án đúng nhất với bạn để hệ thống gợi ý vai trò & hoạt động tương thích:</p>
+
+            <div class="space-y-3 text-sm" id="quiz-container">
+              <!-- Q1 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <p class="font-semibold text-slate-800">1. Khi chạy dự án/cuộc thi, bạn thích làm việc theo kiểu nào?</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q1" value="team" checked onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Teamwork sôi nổi</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q1" value="solo" onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Độc lập, tự chủ</div>
+                  </label>
+                </div>
+              </div>
+              <!-- Q2 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <p class="font-semibold text-slate-800">2. Thế mạnh tư duy của bạn nghiêng về hướng nào?</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q2" value="logic" checked onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Phân tích số liệu, logic</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q2" value="creative" onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Sáng tạo ý tưởng, nội dung</div>
+                  </label>
+                </div>
+              </div>
+              <!-- Q3 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <p class="font-semibold text-slate-800">3. Mức độ chịu áp lực deadline gấp của bạn hiện tại?</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q3" value="steady" checked onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Thích nhịp độ vừa phải</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q3" value="high" onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Sẵn sàng cày cường độ cao</div>
+                  </label>
+                </div>
+              </div>
+              <!-- Q4 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <p class="font-semibold text-slate-800">4. Trong một sự kiện, bạn thích đứng ở vị trí nào hơn?</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q4" value="front" checked onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Đối ngoại, thuyết trình</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q4" value="back" onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Hậu cần, vận hành, chuyên môn</div>
+                  </label>
+                </div>
+              </div>
+              <!-- Q5 -->
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <p class="font-semibold text-slate-800">5. Bạn ưu tiên trải nghiệm theo chiều rộng hay chiều sâu?</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q5" value="deep" checked onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Đào sâu 1-2 lĩnh vực mũi nhọn</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="q5" value="broad" onchange="evaluatePersonality()" class="peer hidden">
+                    <div class="p-2 rounded-lg border border-slate-200 bg-white peer-checked:border-ftu-red peer-checked:bg-ftu-light peer-checked:text-ftu-red font-medium text-xs text-center transition-all">Khám phá đa dạng nhiều mảng</div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Result Box -->
+            <div class="p-4 rounded-xl bg-ftu-light border border-red-200 flex items-start gap-3">
+              <i data-lucide="award" class="w-5 h-5 text-ftu-red shrink-0 mt-0.5"></i>
+              <div class="text-xs space-y-1">
+                <p class="font-bold text-ftu-red text-sm" id="personality-title">Kết quả: Người Chiến lược & Kết nối (Strategic Connector)</p>
+                <p class="text-slate-700 leading-relaxed" id="personality-desc">Bạn có tư duy phân tích tốt kết hợp khả năng giao tiếp nhóm. Rất phù hợp với các cuộc thi giải Business Case, CLB học thuật hoặc các Workshop chuyên sâu theo lộ trình rõ ràng.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Free Time Budget & Exam Schedule -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">04</span>
+              <span>Quỹ thời gian rảnh & Lịch thi trên trường</span>
+            </h3>
+
+            <!-- Slider -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold text-slate-700">Giới hạn thời gian ngoại khóa tối đa / tuần:</label>
+                <span class="px-2.5 py-1 rounded-lg bg-ftu-red text-white font-extrabold text-xs" id="max-hours-display">6 giờ / tuần</span>
+              </div>
+              <input type="range" id="max-hours-slider" min="2" max="15" value="6" oninput="document.getElementById('max-hours-display').innerText = this.value + ' giờ / tuần'" class="w-full cursor-pointer">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>2h (Nhẹ nhàng)</span>
+                <span>6h (Cân bằng)</span>
+                <span>15h (Cường độ cao)</span>
+              </div>
+            </div>
+
+            <!-- Add Exam Form -->
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-slate-700 block">Thêm nhanh lịch thi Giữa kỳ / Cuối kỳ (để hệ thống tự cảnh báo trùng):</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="exam-name-input" placeholder="VD: Thi Kinh tế vĩ mô" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-ftu-red">
+                <select id="exam-day-input" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:border-ftu-red">
+                  <option value="Thứ 5 (03/12)">Thứ 5 (03/12)</option>
+                  <option value="Thứ 6 (04/12)">Thứ 6 (04/12)</option>
+                  <option value="Thứ 7 (05/12)">Thứ 7 (05/12)</option>
+                  <option value="Chủ nhật (06/12)">Chủ nhật (06/12)</option>
+                  <option value="Thứ 2 (07/12)">Thứ 2 (07/12)</option>
+                </select>
+                <button onclick="addExamItem()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs whitespace-nowrap">
+                  + Thêm lịch thi
+                </button>
+              </div>
+              <!-- Exam List Chips -->
+              <div id="profile-exam-list" class="flex flex-wrap gap-2 pt-2">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Skills (Strengths/Weaknesses) + Interests & Goals -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- 2. Skills Self-Assessment -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+            <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">02</span>
+              <span>Bảng tự đánh giá Kỹ năng & Năng lực</span>
+            </h3>
+
+            <!-- Strengths -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i> Kỹ năng đã có (Ưu điểm):
+                </span>
+                <span class="text-[11px] text-slate-400">Bấm để chọn/bỏ chọn</span>
+              </div>
+              <div id="strength-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Weaknesses / To improve -->
+            <div class="space-y-2 pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-700 flex items-center gap-1.5">
+                  <i data-lucide="trending-up" class="w-4 h-4"></i> Kỹ năng đang muốn cải thiện (Nhược điểm cần rèn):
+                </span>
+                <span class="text-[11px] text-slate-400">Ưu tiên gợi ý hoạt động đào tạo</span>
+              </div>
+              <div id="weakness-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <!-- 3. Domains & Semester Goals -->
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+            <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-ftu-light text-ftu-red flex items-center justify-center font-extrabold text-xs">03</span>
+              <span>Lĩnh vực quan tâm & Mục tiêu học kỳ này</span>
+            </h3>
+
+            <!-- Domains -->
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-slate-700 block">Lĩnh vực chuyên môn yêu thích:</label>
+              <div id="domain-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Goals -->
+            <div class="space-y-2 pt-3 border-t border-slate-100">
+              <label class="text-xs font-bold text-slate-700 block">Mục tiêu trọng tâm trong học kỳ này:</label>
+              <div id="goal-tags" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Summary Card -->
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white space-y-3 shadow-md">
+            <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Cam kết chống FOMO của Pick Your Pace</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Dựa trên quỹ thời gian <strong class="text-white" id="summary-hours-text">6 giờ/tuần</strong> và mục tiêu đã chọn, hệ thống sẽ tự động <strong class="text-white">ẩn bớt các lời mời gọi dàn trải</strong> và cảnh báo ngay nếu bạn có dấu hiệu ôm đồm quá sức.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TRANG "GIỎ HÀNG HOẠT ĐỘNG" (ACTIVITY CART & COMPARISON)      -->
+    <!-- =================================================================== -->
+    <section id="tab-cart" class="tab-content tab-fade hidden space-y-6">
+      <!-- Header -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-6 h-6 text-ftu-red"></i>
+            <span>Giỏ hàng Hoạt động & So sánh Lựa chọn</span>
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">Khoan vội điền form đăng ký! Hãy đặt các hoạt động đang phân vân lên bàn cân để chọn ra 1–2 lựa chọn chất lượng nhất.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchTab('hub')" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Tìm thêm hoạt động</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Wishlist & Side-by-Side Comparison Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Wishlist Items -->
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base text-slate-900">Danh sách đang cân nhắc (<span id="wishlist-count">0</span>)</h3>
+            <span class="text-[11px] text-slate-500">Tick 2–3 mục để so sánh</span>
+          </div>
+          <div id="wishlist-container" class="space-y-3">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Side-by-Side Comparison Table -->
+        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <i data-lucide="scale" class="w-5 h-5 text-ftu-red"></i>
+              <span>Bảng So sánh Trực quan</span>
+            </h3>
+            <span class="text-xs font-medium text-ftu-red bg-ftu-light px-2.5 py-1 rounded-full">So sánh 4 tiêu chí cốt lõi</span>
+          </div>
+
+          <div id="comparison-container" class="overflow-x-auto">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Smart Recommendation Box -->
+          <div id="comparison-recommendation" class="p-4 rounded-xl bg-ftu-light border border-red-200 space-y-1.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity History & Training Points (Điểm rèn luyện) -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <i data-lucide="history" class="w-5 h-5 text-ftu-red"></i>
+              <span>Nhật ký Hoạt động đã tham gia (Activity History)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Lưu trữ hành trình ngoại khóa qua từng học kỳ để tổng hợp điểm rèn luyện & làm đẹp CV.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              Tích lũy ĐRL dự kiến: <span class="text-sm font-extrabold" id="total-drl">18</span> điểm
+            </div>
+            <button onclick="exportCVSummary()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>Xuất tóm tắt CV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase bg-slate-50">
+                <th class="py-3 px-4 rounded-tl-xl">Học kỳ</th>
+                <th class="py-3 px-4">Tên hoạt động / CLB</th>
+                <th class="py-3 px-4">Vai trò</th>
+                <th class="py-3 px-4">Kỹ năng đọng lại</th>
+                <th class="py-3 px-4 rounded-tr-xl text-right">Điểm rèn luyện</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: TRANG LỊCH TRÌNH CÁ NHÂN THÔNG MINH (SMART SCHEDULE)         -->
+    <!-- =================================================================== -->
+    <section id="tab-schedule" class="tab-content tab-fade hidden space-y-6">
+      <!-- Top Pace Meter & Smart Reminders -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Pace Meter Card -->
+        <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="gauge" class="w-5 h-5 text-ftu-red"></i>
+              <span>Thanh đo "Ngưỡng chịu tải" (Pace Meter)</span>
+            </h2>
+            <span id="pace-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+              Cảnh báo cận ngưỡng (83%)
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-slate-600">Thời gian đã cam kết tuần này: <strong class="text-slate-900" id="pace-used-hours">5 giờ</strong></span>
+              <span class="text-slate-600">Quỹ thời gian cho phép: <strong class="text-ftu-red" id="pace-max-hours">6 giờ</strong></span>
+            </div>
+            <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+              <div id="pace-progress-bar" class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: 83%;"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Overload Warning Box -->
+          <div id="pace-warning-box" class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+            <div class="text-xs text-amber-900 space-y-1">
+              <p class="font-bold text-sm" id="pace-warning-title">Lịch tuần này của bạn đã đạt 83% công suất và có lịch thi giữa kỳ!</p>
+              <p id="pace-warning-desc">Bạn nên giữ nhịp độ hiện tại, tránh đăng ký thêm các hoạt động dài hơi gây áp lực trước ngày thi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Reminders Card -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-5 h-5 text-ftu-red"></i>
+            <span>Nhắc hẹn thông minh (48h tới)</span>
+          </h3>
+          <div id="smart-reminders-list" class="space-y-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Calendar View -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <i data-lucide="calendar" class="w-5 h-5 text-ftu-red"></i>
+              <span>Thời gian biểu tích hợp (Tuần 01/12 – 07/12)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Hiển thị đan xen Lịch thi trên trường và Hoạt động ngoại khóa đã chốt.</p>
+          </div>
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-600 inline-block"></span> Lịch thi FTU</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 inline-block"></span> Hoạt động đã chốt</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300 inline-block"></span> Khung giờ trống</span>
+          </div>
+        </div>
+
+        <!-- 7-Day Grid -->
+        <div id="weekly-calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 pt-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Gap-Based Short Event Suggestions -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-ftu-red"></i>
+              <span>Gợi ý hoạt động ngắn hạn khớp "Khoảng trống thời gian"</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Các Workshop/Talkshow 1 buổi diễn ra vào khung giờ bạn đang rảnh hoàn toàn (không trùng lịch thi hay sự kiện khác).</p>
+          </div>
+        </div>
+        <div id="gap-suggestions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ACCOUNT SETTINGS -->
+    <section id="tab-account" class="tab-content tab-fade hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div><p class="text-xs font-bold text-ftu-red uppercase tracking-wider">Personal account</p><h2 class="text-xl font-extrabold text-slate-900 mt-1">Thông tin tài khoản</h2><p class="text-sm text-slate-500 mt-1">Quản lý ảnh đại diện và thông tin cá nhân hiển thị trên Pick Your Pace.</p></div>
+          <span class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4"></i> Đã đăng nhập</span>
+        </div>
+      </div>
+
+      <form id="account-profile-form" onsubmit="saveAccountProfile(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-sm text-slate-900">Ảnh đại diện</h3>
+          <div class="flex flex-col items-center text-center gap-3 py-3">
+            <div class="relative">
+              <img id="account-avatar-preview" class="account-avatar-large" alt="Ảnh đại diện tài khoản" src="">
+              <span id="account-avatar-initials" class="account-avatar-large hidden items-center justify-center text-2xl font-extrabold text-ftu-red">PY</span>
+              <span class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-ftu-red text-white border-2 border-white flex items-center justify-center"><i data-lucide="camera" class="w-4 h-4"></i></span>
+            </div>
+            <div><p id="account-avatar-name" class="font-extrabold text-slate-900">Tên người dùng</p><p class="text-xs text-slate-500">Ảnh đại diện hồ sơ</p></div>
+          </div>
+          <label for="account-avatar-file" class="block w-full text-center cursor-pointer px-4 py-2.5 rounded-xl bg-ftu-light border border-red-200 text-ftu-red text-xs font-bold hover:bg-red-100">Chọn ảnh từ thiết bị</label>
+          <input id="account-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleAvatarUpload(this)">
+          <button type="button" onclick="removeAccountAvatar()" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50">Xóa ảnh đại diện</button>
+          <p class="text-[11px] text-slate-400 leading-relaxed">Hỗ trợ JPG, PNG hoặc WEBP. Ảnh sẽ được thu nhỏ để tiết kiệm dung lượng lưu trên trình duyệt.</p>
+        </div>
+
+        <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+          <div><h3 class="font-bold text-sm text-slate-900">Thông tin cá nhân</h3><p class="text-xs text-slate-500 mt-1">Các thông tin này có thể chỉnh sửa bất cứ lúc nào.</p></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label for="account-full-name" class="block text-xs font-bold text-slate-700 mb-1.5">Họ và tên *</label><input id="account-full-name" class="auth-input" type="text" maxlength="70" required placeholder="Nguyễn Văn A"></div>
+            <div><label for="account-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email đăng nhập *</label><input id="account-email" class="auth-input" type="email" maxlength="120" required placeholder="name@example.com"></div>
+            <div><label for="account-student-id" class="block text-xs font-bold text-slate-700 mb-1.5">Mã số sinh viên</label><input id="account-student-id" class="auth-input" type="text" maxlength="30" placeholder="Ví dụ: 231xxxx"></div>
+            <div><label for="account-phone" class="block text-xs font-bold text-slate-700 mb-1.5">Số điện thoại</label><input id="account-phone" class="auth-input" type="tel" maxlength="20" placeholder="09xx xxx xxx"></div>
+            <div><label for="account-major" class="block text-xs font-bold text-slate-700 mb-1.5">Ngành / Chuyên ngành</label><input id="account-major" class="auth-input" type="text" maxlength="80" placeholder="Ví dụ: Kinh tế đối ngoại"></div>
+            <div><label for="account-cohort" class="block text-xs font-bold text-slate-700 mb-1.5">Khóa / Niên khóa</label><input id="account-cohort" class="auth-input" type="text" maxlength="30" placeholder="Ví dụ: K63"></div>
+          </div>
+          <div><label for="account-bio" class="block text-xs font-bold text-slate-700 mb-1.5">Giới thiệu bản thân</label><textarea id="account-bio" rows="4" maxlength="350" class="auth-input resize-y" placeholder="Chia sẻ một chút về sở thích, mục tiêu hoặc lĩnh vực bạn quan tâm..."></textarea><p class="text-[11px] text-slate-400 mt-1">Tối đa 350 ký tự.</p></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <p class="text-[11px] text-slate-400">Thông tin được lưu trong trình duyệt hiện tại.</p>
+            <button type="submit" class="px-5 py-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-sm shadow-md flex items-center justify-center gap-2"><i data-lucide="save" class="w-4 h-4"></i> Lưu thay đổi</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-ftu-red">Pick Your Pace at FTU!</span>
+        <span>• Dự án môn Tư duy Thiết kế (Design Thinking) — Nhóm 5 FTU HCMC</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Dữ liệu mô phỏng phục vụ mục đích học thuật & trải nghiệm người dùng</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: CHI TIẾT HOẠT ĐỘNG & BOOKLET TRỰC TUYẾN                    -->
+  <!-- =================================================================== -->
+  <div id="event-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between z-10">
+        <div class="flex items-center gap-2">
+          <span id="modal-event-type" class="px-2.5 py-1 rounded-lg bg-ftu-light text-ftu-red font-bold text-xs">Cuộc thi</span>
+          <span id="modal-event-match" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-xs">92% Phù hợp</span>
+        </div>
+        <button onclick="closeEventModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5" id="modal-event-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: THƯ VIỆN CLB FTU HCMC (CLUB LIBRARY)                       -->
+  <!-- =================================================================== -->
+  <div id="club-library-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-ftu-red text-white px-6 py-4 flex items-center justify-between z-10">
+        <div>
+          <h3 class="font-extrabold text-lg flex items-center gap-2">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+            <span>Kho thông tin CLB, Đội, Nhóm tiêu biểu tại FTU HCMC</span>
+          </h3>
+          <p class="text-xs text-red-100">Tìm hiểu rõ chức năng, cơ cấu ban bệ và các sự kiện thương hiệu trước khi nộp đơn ứng tuyển</p>
+        </div>
+        <button onclick="closeClubLibraryModal()" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4" id="club-library-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 3: CẢNH BÁO TRÙNG LỊCH / QUÁ TẢI (CONFLICT & OVERLOAD ALERT)  -->
+  <!-- =================================================================== -->
+  <div id="conflict-alert-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-red-500">
+      <div class="bg-red-600 text-white px-6 py-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-octagon" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-base">Cảnh báo Xung đột & Quá tải Lịch trình!</h3>
+          <p class="text-xs text-red-100">Hệ thống bảo vệ nhịp độ cá nhân phát hiện rủi ro</p>
+        </div>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-900 space-y-1.5" id="conflict-modal-message">
+          <!-- Dynamic message -->
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Việc đăng ký chồng chéo dễ dẫn đến tình trạng bỏ dở giữa chừng hoặc kiệt sức mùa thi. Bạn vẫn muốn chốt thêm hoạt động này chứ?
+        </p>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button onclick="closeConflictModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+            Hủy, để mình cân nhắc lại
+          </button>
+          <button id="force-confirm-btn" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs">
+            Vẫn chốt đăng ký
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs font-semibold border border-slate-700">
+      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-message">Đã lưu vào Giỏ hàng hoạt động!</span>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU MẪU THỰC TẾ FTU HCMC (EVENTS, CLUBS, PROFILE, HISTORY)
+    // =========================================================================
+    const allSkills = [
+      'Public Speaking', 'Giải Case', 'Excel & Phân tích dữ liệu',
+      'Thiết kế (Canva/Figma)', 'Tiếng Anh giao tiếp', 'Quản lý dự án',
+      'Content Marketing', 'Tài chính doanh nghiệp', 'Làm việc nhóm'
+    ];
+
+    const allDomains = [
+      'Marketing & Truyền thông', 'Tài chính - Chứng khoán',
+      'Logistics & Chuỗi cung ứng', 'Kinh doanh & Giải Case',
+      'Học thuật & NCKH', 'Tình nguyện & Cộng đồng'
+    ];
+
+    const allGoals = [
+      { id: 'case', label: 'Thi giải Case lấy kinh nghiệm thực chiến' },
+      { id: 'clb', label: 'Tìm CLB chuyên môn để gắn bó lâu dài' },
+      { id: 'drl', label: 'Tích lũy Điểm rèn luyện & Sinh viên 5 tốt' },
+      { id: 'network', label: 'Mở rộng Networking với anh chị & diễn giả' }
+    ];
+
+    // User State
+    let userProfile = {
+      name: 'Minh Anh • K63 KTĐN',
+      personality: 'Người Chiến lược & Kết nối',
+      strengths: ['Tiếng Anh giao tiếp', 'Làm việc nhóm', 'Content Marketing'],
+      weaknesses: ['Giải Case', 'Excel & Phân tích dữ liệu', 'Public Speaking'],
+      domains: ['Kinh doanh & Giải Case', 'Marketing & Truyền thông'],
+      goals: ['case', 'network'],
+      maxHoursPerWeek: 6,
+      exams: [
+        { id: 1, name: 'Thi Giữa kỳ Kinh tế vĩ mô', day: 'Thứ 6 (04/12)' },
+        { id: 2, name: 'Thi Giữa kỳ Nguyên lý Kế toán', day: 'Chủ nhật (06/12)' }
+      ]
+    };
+
+    // Events Database (FTU2 Realistic Activities)
+    const eventsData = [
+      {
+        id: 'ev1',
+        title: 'Cuộc thi Giải Case Kinh doanh: BUSINESS CHALLENGES 2026',
+        org: 'CLB Kinh doanh & Tiếng Anh (BEC - FTU2)',
+        type: 'Cuộc thi',
+        domain: 'Kinh doanh & Giải Case',
+        goalTag: 'case',
+        skills: ['Giải Case', 'Public Speaking', 'Tiếng Anh giao tiếp'],
+        targetAudience: 'Sinh viên Năm 1 – Năm 3 toàn trường đam mê phân tích kinh doanh',
+        benefits: 'Cọ xát đề bài doanh nghiệp thật, mentoring 1-1 từ chuyên gia MNCs, +8 ĐRL',
+        hoursPerWeek: 4,
+        workloadLabel: 'Trung bình – Nặng (4h/tuần)',
+        deadline: '02/12/2026',
+        scheduleDay: 'Thứ 6 (04/12)',
+        scheduleTime: '18:00 - 21:00 (Vòng Training 1)',
+        fanpageUrl: 'https://facebook.com',
+        timeline: [
+          '02/12: Đóng đơn đăng ký đội thi (3 thành viên)',
+          '04/12: Workshop giải mã đề bài & Framework phân tích Case',
+          '12/12: Vòng loại sơ khảo (Nộp Proposal 10 slides)',
+          '20/12: Chung kết & Pitching trước Ban giám khảo'
+        ],
+        bookletPages: [
+          'TRANG 1/3 — TỔNG QUAN CUỘC THI: Business Challenges là sân chơi giải Business Case thường niên quy mô lớn nhất do BEC tổ chức tại FTU HCMC.',
+          'TRANG 2/3 — CƠ CẤU GIẢI THƯỞNG & QUYỀN LỢI: Tổng giá trị giải thưởng 50 triệu đồng + Suất thực tập Fast-track tại tập đoàn đa quốc gia.',
+          'TRANG 3/3 — TIÊU CHÍ ĐÁNH GIÁ: Tư duy logic (35%), Tính thực thi của giải pháp (35%), Kỹ năng trình bày & Phản biện tiếng Anh (30%).'
+        ]
+      },
+      {
+        id: 'ev2',
+        title: 'Workshop: DATA ANALYTICS FOR BEGINNERS IN MARKETING',
+        org: 'CLB Truyền thông & Marketing (FTU Zone)',
+        type: 'Workshop',
+        domain: 'Marketing & Truyền thông',
+        goalTag: 'network',
+        skills: ['Excel & Phân tích dữ liệu', 'Content Marketing'],
+        targetAudience: 'Tân sinh viên K64, K63 muốn ứng dụng dữ liệu vào chiến dịch Marketing',
+        benefits: 'Thực hành trực tiếp trên bộ dữ liệu thật, nhận E-Certificate & +4 ĐRL',
+        hoursPerWeek: 2,
+        workloadLabel: 'Nhẹ — 1 buổi duy nhất (2h)',
+        deadline: '01/12/2026',
+        scheduleDay: 'Thứ 5 (03/12)',
+        scheduleTime: '18:00 - 20:00 (Hội trường B)',
+        fanpageUrl: 'https://facebook.com',
+        timeline: [
+          '18:00 - 18:15: Check-in & Giao lưu đầu giờ',
+          '18:15 - 19:15: Diễn giả chia sẻ tư duy đọc chỉ số Marketing',
+          '19:15 - 20:00: Thực hành mini-case & Q&A nhận quà'
+        ],
+        bookletPages: [
+          'TRANG 1/2 — NỘI DUNG CHÍNH: Hướng dẫn đọc hiểu các chỉ số đo lường hiệu quả chiến dịch (CTR, Conversion Rate, ROI) bằng Excel.',
+          'TRANG 2/2 — DIỄN GIẢ KHÁCH MỜI: Chị Lê Minh Thư — Senior Brand Executive (Cựu sinh viên K58 FTU2).'
+        ]
+      },
+      {
+        id: 'ev3',
+        title: 'Talkshow: SUPPLY CHAIN & LOGISTICS TRONG KỶ NGUYÊN XANH',
+        org: 'CLB Logistics & Chuỗi cung ứng (LSC - FTU2)',
+        type: 'Talkshow',
+        domain: 'Logistics & Chuỗi cung ứng',
+        goalTag: 'network',
+        skills: ['Quản lý dự án', 'Tiếng Anh giao tiếp'],
+        targetAudience: 'Sinh viên quan tâm ngành Xuất nhập khẩu, Vận tải & Chuỗi cung ứng',
+        benefits: 'Gặp gỡ quản lý cấp cao từ các hãng tàu quốc tế, mở rộng network, +4 ĐRL',
+        hoursPerWeek: 2,
+        workloadLabel: 'Nhẹ — 1 buổi duy nhất (2h)',
+        deadline: '04/12/2026',
+        scheduleDay: 'Thứ 2 (07/12)',
+        scheduleTime: '08:30 - 11:00 (Hội trường A)',
+        fanpageUrl: 'https://facebook.com',
+        timeline: [
+          '08:30 - 09:00: Đón khách & Tham quan gian hàng doanh nghiệp',
+          '09:00 - 10:15: Tọa đàm xu hướng Green Logistics tại Việt Nam',
+          '10:15 - 11:00: Networking tự do cùng diễn giả'
+        ],
+        bookletPages: [
+          'TRANG 1/2 — GIỚI THIỆU CHƯƠNG TRÌNH: Cập nhật bức tranh chuyển đổi xanh trong vận hành chuỗi cung ứng toàn cầu.',
+          'TRANG 2/2 — LƯU Ý THAM DỰ: Trang phục lịch sự (Smart Casual), mang theo thẻ sinh viên để tích điểm rèn luyện.'
+        ]
+      },
+      {
+        id: 'ev4',
+        title: 'Cuộc thi Phân tích Đầu tư: STOCK BATTLE 2026',
+        org: 'CLB Chứng khoán (FSC - FTU2)',
+        type: 'Cuộc thi',
+        domain: 'Tài chính - Chứng khoán',
+        goalTag: 'case',
+        skills: ['Excel & Phân tích dữ liệu', 'Tài chính doanh nghiệp'],
+        targetAudience: 'Sinh viên yêu thích đầu tư tài chính, định giá cổ phiếu',
+        benefits: 'Trải nghiệm đầu tư giả lập trên sàn thật, học phân tích báo cáo tài chính, +8 ĐRL',
+        hoursPerWeek: 4,
+        workloadLabel: 'Trung bình – Nặng (4h/tuần)',
+        deadline: '05/12/2026',
+        scheduleDay: 'Chủ nhật (06/12)',
+        scheduleTime: '13:30 - 16:30 (Vòng Phỏng vấn đội)',
+        fanpageUrl: 'https://facebook.com',
+        timeline: [
+          '05/12: Hạn chót mở tài khoản giao dịch mô phỏng',
+          '06/12: Training kỹ thuật đọc biểu đồ & định giá cơ bản',
+          '08/12 - 22/12: 2 tuần giao dịch thực tế trên sàn giả lập'
+        ],
+        bookletPages: [
+          'TRANG 1/2 — THỂ LỆ STOCK BATTLE: Mỗi thí sinh được cấp vốn ảo 500 triệu VNĐ để giao dịch theo biến động thị trường thực.',
+          'TRANG 2/2 — HỖ TRỢ TỪ FSC: Có đội ngũ Mentor hướng dẫn từ con số 0 cho sinh viên chưa từng đầu tư.'
+        ]
+      },
+      {
+        id: 'ev5',
+        title: 'Tuyển Cộng tác viên Ban Sự kiện & Đối ngoại (Đợt bổ sung)',
+        org: 'CLB Kế toán – Kiểm toán (BAC - FTU2)',
+        type: 'Tuyển CLB',
+        domain: 'Tài chính - Chứng khoán',
+        goalTag: 'clb',
+        skills: ['Quản lý dự án', 'Public Speaking', 'Làm việc nhóm'],
+        targetAudience: 'Sinh viên K64, K63 năng động muốn rèn kỹ năng tổ chức sự kiện',
+        benefits: 'Trở thành thành viên chính thức của CLB học thuật hàng đầu, rèn tác phong chuyên nghiệp',
+        hoursPerWeek: 5,
+        workloadLabel: 'Nặng — Cam kết dài hạn (5h/tuần)',
+        deadline: '03/12/2026',
+        scheduleDay: 'Thứ 7 (05/12)',
+        scheduleTime: '18:30 - 20:30 (Phỏng vấn trực tiếp)',
+        fanpageUrl: 'https://facebook.com',
+        timeline: [
+          '03/12: Đóng đơn đăng ký CV online',
+          '05/12: Vòng Phỏng vấn trực tiếp tại cơ sở II',
+          '08/12: Công bố kết quả & Onboarding thành viên mới'
+        ],
+        bookletPages: [
+          'TRANG 1/2 — VỀ BAN SỰ KIỆN & ĐỐI NGOẠI BAC: Trực tiếp vận hành các cuộc thi học thuật quy mô toàn thành phố.',
+          'TRANG 2/2 — QUYỀN LỢI CTV: Được đào tạo bài bản từ kỹ năng viết proposal, làm việc với nhà tài trợ đến điều phối sân khấu.'
+        ]
+      },
+      {
+        id: 'ev6',
+        title: 'Workshop: PUBLIC SPEAKING & PITCHING TỰ TIN TRƯỚC ĐÁM ĐÔNG',
+        org: 'Đội Công tác Xã hội & Kỹ năng mềm FTU2',
+        type: 'Workshop',
+        domain: 'Tình nguyện & Cộng đồng',
+        goalTag: 'drl',
+        skills: ['Public Speaking', 'Làm việc nhóm'],
+        targetAudience: 'Tất cả sinh viên muốn cải thiện sự tự tin khi thuyết trình nhóm',
+        benefits: 'Thực hành sửa giọng nói, ngôn ngữ hình thể tại chỗ, +5 ĐRL',
+        hoursPerWeek: 2,
+        workloadLabel: 'Nhẹ — 1 buổi cuối tuần (2h)',
+        deadline: '05/12/2026',
+        scheduleDay: 'Thứ 2 (07/12)',
+        scheduleTime: '14:00 - 16:30 (Phòng B204)',
+        fanpageUrl: 'https://facebook.com',
+        timeline: [
+          '14:00 - 14:45: Vượt qua nỗi sợ sân khấu & cấu trúc bài nói 3 phút',
+          '14:45 - 16:00: Chia nhóm thực hành Pitching ngẫu hứng',
+          '16:00 - 16:30: Nhận xét cá nhân từ huấn luyện viên'
+        ],
+        bookletPages: [
+          'TRANG 1/1 — WORKSHOP THỰC CHIẾN: Giới hạn 50 sinh viên đăng ký sớm nhất để đảm bảo ai cũng được lên sân khấu thực hành.'
+        ]
+      }
+    ];
+
+    // Club Library Data
+    const clubsLibrary = [
+      {
+        code: 'BEC',
+        name: 'CLB Kinh doanh & Tiếng Anh (Business & English Club)',
+        category: 'Học thuật • Kinh doanh & Tiếng Anh',
+        desc: 'CLB học thuật lâu đời với môi trường sử dụng tiếng Anh năng động, chuyên tổ chức các cuộc thi giải Business Case.',
+        departments: 'Ban Chuyên môn, Ban Truyền thông, Ban Đối ngoại, Ban Nhân sự - Sự kiện',
+        signatureEvents: 'Business Challenges, BEC Speaking Contest, Chuỗi Training Case'
+      },
+      {
+        code: 'FSC',
+        name: 'CLB Chứng khoán (FTU Securities Club)',
+        category: 'Học thuật • Tài chính & Đầu tư',
+        desc: 'Nơi kết nối sinh viên đam mê thị trường tài chính, chứng khoán, phân tích đầu tư và quản trị danh mục.',
+        departments: 'Ban Nghiên cứu & Phân tích, Ban Truyền thông, Ban Đối ngoại, Ban Tổ chức',
+        signatureEvents: 'Stock Battle, Bản tin tài chính tuần, Hội thảo Đầu tư thực chiến'
+      },
+      {
+        code: 'LSC',
+        name: 'CLB Logistics & Quản lý chuỗi cung ứng',
+        category: 'Học thuật • Logistics & Supply Chain',
+        desc: 'Cầu nối giữa sinh viên Ngoại thương với các doanh nghiệp xuất nhập khẩu, cảng biển và chuỗi cung ứng.',
+        departments: 'Ban Học thuật, Ban Sự kiện, Ban Truyền thông, Ban Quan hệ doanh nghiệp',
+        signatureEvents: 'Logistics Talent, Field-trip thực tế cảng & kho vận'
+      },
+      {
+        code: 'FTU Zone',
+        name: 'CLB Truyền thông & Marketing FTU Zone',
+        category: 'Chuyên môn • Truyền thông & Sáng tạo',
+        desc: 'Kênh truyền thông sinh viên năng động, nơi rèn luyện tư duy sáng tạo nội dung, thiết kế, quay dựng và tổ chức chiến dịch.',
+        departments: 'Ban Nội dung (Content), Ban Thiết kế (Design), Ban Media, Ban Đối ngoại',
+        signatureEvents: 'Chiến dịch chào đón Tân sinh viên, Workshop Creative & Branding'
+      },
+      {
+        code: 'BAC',
+        name: 'CLB Kế toán – Kiểm toán (Business Accounting Club)',
+        category: 'Học thuật • Kế toán – Kiểm toán – Tài chính',
+        desc: 'Đơn vị chuyên môn uy tín kết nối sinh viên với khối doanh nghiệp Big4 và các hiệp hội nghề nghiệp quốc tế (ACCA, ICAEW).',
+        departments: 'Ban Chuyên môn, Ban Sự kiện, Ban Truyền thông, Ban Đối ngoại',
+        signatureEvents: 'Wiser than Yesterday, Audit & Accounting Career Fair'
+      },
+      {
+        code: 'Đội CTXH',
+        name: 'Đội Công tác Xã hội FTU HCMC',
+        category: 'Tình nguyện • Cộng đồng & Kỹ năng',
+        desc: 'Môi trường giàu tình cảm, rèn luyện tinh thần trách nhiệm cộng đồng thông qua các chiến dịch thiện nguyện lớn.',
+        departments: 'Ban Tổ chức, Ban Truyền thông, Ban Hậu cần, Ban Văn nghệ',
+        signatureEvents: 'Chiến dịch Xuân Tình Nguyện, Mùa Hè Xanh, Trung Thu Cho Em'
+      }
+    ];
+
+    // State for Cart (Wishlist), Selected for Comparison, Confirmed Schedule, History
+    let wishlistIds = ['ev1', 'ev4']; // Pre-populated with 2 similar Case competitions so user can immediately test Comparison!
+    let compareSelectedIds = ['ev1', 'ev4'];
+
+    let confirmedSchedule = [
+      {
+        id: 'conf-1',
+        title: 'Họp định hướng dự án CLB FTU Zone',
+        day: 'Thứ 4 (02/12)',
+        time: '18:30 - 20:30',
+        hours: 3,
+        type: 'activity'
+      },
+      {
+        id: 'conf-2',
+        title: 'Workshop: Data Analytics in Marketing',
+        day: 'Thứ 5 (03/12)',
+        time: '18:00 - 20:00',
+        hours: 2,
+        type: 'activity'
+      }
+    ];
+
+    const activityHistory = [
+      {
+        semester: 'HK2 • 2025-2026',
+        name: 'Chiến dịch Xuân Tình Nguyện FTU2',
+        role: 'Tình nguyện viên Ban Hậu cần',
+        skills: 'Làm việc nhóm, Tổ chức sự kiện',
+        drl: 8
+      },
+      {
+        semester: 'HK2 • 2025-2026',
+        name: 'Workshop: Tư duy phản biện & Giải quyết vấn đề',
+        role: 'Người tham dự',
+        skills: 'Tư duy logic, Đặt câu hỏi',
+        drl: 4
+      },
+      {
+        semester: 'HK1 • 2026-2027',
+        name: 'Ngày hội Định hướng Tân sinh viên FTU2',
+        role: 'Cộng tác viên điều phối',
+        skills: 'Giao tiếp, Xử lý tình huống',
+        drl: 6
+      }
+    ];
+
+    // =========================================================================
+    // 2. LOGIC TÍNH CHỈ SỐ % PHÙ HỢP (DYNAMIC MATCH ALGORITHM)
+    // =========================================================================
+    function calculateMatchScore(event) {
+      let score = 55; // Base score
+
+      // Domain match (+20)
+      if (userProfile.domains.includes(event.domain)) {
+        score += 20;
+      }
+
+      // Goal match (+12)
+      if (userProfile.goals.includes(event.goalTag)) {
+        score += 12;
+      }
+
+      // Skill match (Weaknesses to improve give higher boost +7 each, Strengths +4 each)
+      event.skills.forEach(skill => {
+        if (userProfile.weaknesses.includes(skill)) {
+          score += 7;
+        } else if (userProfile.strengths.includes(skill)) {
+          score += 4;
+        }
+      });
+
+      // Penalty if workload exceeds user's maxHoursPerWeek
+      if (event.hoursPerWeek > userProfile.maxHoursPerWeek) {
+        score -= 15;
+      }
+
+      return Math.min(98, Math.max(48, score));
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      // Hide all tabs
+      if (tabName === 'account' && !currentAccount) return;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const targetTab = document.getElementById(`tab-${tabName}`);
+      if (!targetTab) return;
+      targetTab.classList.remove('hidden');
+
+      // Update Desktop Nav styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-ftu-red', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      if (activeNav) {
+        activeNav.classList.add('bg-white', 'text-ftu-red', 'shadow-sm');
+        activeNav.classList.remove('text-slate-600');
+      }
+
+      // Update Mobile Nav styling
+      document.querySelectorAll('.m-nav-btn').forEach(btn => {
+        btn.classList.remove('text-ftu-red', 'font-bold');
+        btn.classList.add('text-slate-500', 'font-medium');
+      });
+      const activeMNav = document.getElementById(`m-nav-${tabName}`);
+      if (activeMNav) {
+        activeMNav.classList.add('text-ftu-red', 'font-bold');
+        activeMNav.classList.remove('text-slate-500', 'font-medium');
+      }
+
+      // Re-render specific views
+      if (tabName === 'hub') renderHubEvents();
+      if (tabName === 'profile') renderProfileUI();
+      if (tabName === 'cart') renderCartAndComparison();
+      if (tabName === 'schedule') renderSmartSchedule();
+      if (tabName === 'account') renderAccountSettings();
+
+      if (window.lucide) lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. RENDER TRANG CHỦ (INFO HUB)
+    // =========================================================================
+    function renderHubEvents() {
+      const searchQuery = document.getElementById('hub-search').value.toLowerCase().trim();
+      const typeFilter = document.getElementById('hub-filter-type').value;
+      const matchFilter = parseInt(document.getElementById('hub-filter-match').value, 10);
+      const sortBy = document.getElementById('hub-sort').value;
+
+      // Render active profile tags bar
+      const activeTagsEl = document.getElementById('hub-active-tags');
+      activeTagsEl.innerHTML = [
+        ...userProfile.domains.map(d => `<span class="px-2 py-0.5 rounded-md bg-ftu-light text-ftu-red font-semibold border border-red-200">${d}</span>`),
+        `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">Tối đa ${userProfile.maxHoursPerWeek}h/tuần</span>`
+      ].join('');
+
+      // Calculate match & filter
+      let filtered = eventsData.map(ev => ({
+        ...ev,
+        matchScore: calculateMatchScore(ev)
+      })).filter(ev => {
+        const matchSearch = ev.title.toLowerCase().includes(searchQuery) ||
+                            ev.org.toLowerCase().includes(searchQuery) ||
+                            ev.skills.some(s => s.toLowerCase().includes(searchQuery));
+        const matchType = typeFilter === 'ALL' || ev.type === typeFilter;
+        const matchMin = ev.matchScore >= matchFilter;
+        return matchSearch && matchType && matchMin;
+      });
+
+      // Sort
+      if (sortBy === 'match') {
+        filtered.sort((a, b) => b.matchScore - a.matchScore);
+      } else if (sortBy === 'deadline') {
+        filtered.sort((a, b) => (parseDeadline(a.deadline)?.getTime() ?? Infinity) - (parseDeadline(b.deadline)?.getTime() ?? Infinity));
+      } else if (sortBy === 'light') {
+        filtered.sort((a, b) => a.hoursPerWeek - b.hoursPerWeek);
+      }
+
+      document.getElementById('hub-count').innerText = filtered.length;
+
+      const grid = document.getElementById('hub-events-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+            <p class="font-bold text-slate-800">Không tìm thấy hoạt động nào khớp với bộ lọc hiện tại</p>
+            <p class="text-xs text-slate-500">Thử giảm mức lọc % phù hợp hoặc xóa từ khóa tìm kiếm nhé!</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ev => {
+        const isSaved = wishlistIds.includes(ev.id);
+        const matchColor = ev.matchScore >= 85
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : ev.matchScore >= 70
+            ? 'bg-amber-50 text-amber-700 border-amber-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 hover:border-red-300 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+            <div class="p-5 space-y-3.5">
+              <!-- Top Badges -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-ftu-light text-ftu-red font-bold text-[11px] border border-red-100">
+                  ${ev.type}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg border font-extrabold text-xs flex items-center gap-1 ${matchColor}">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  ${ev.matchScore}% Phù hợp
+                </span>
+              </div>
+
+              <!-- Title & Org -->
+              <div>
+                <h3 class="font-bold text-base text-slate-900 leading-snug line-clamp-2">${ev.title}</h3>
+                <p class="text-xs font-semibold text-ftu-red mt-1 flex items-center gap-1">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>${ev.org}</span>
+                </p>
+              </div>
+
+              <!-- 1-Minute Standardized Summary -->
+              <div class="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                <p><strong class="text-slate-800">Đối tượng:</strong> ${ev.targetAudience}</p>
+                <p><strong class="text-slate-800">Quyền lợi:</strong> ${ev.benefits}</p>
+                <div class="flex flex-wrap gap-1 pt-1">
+                  ${ev.skills.map(s => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${s}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 space-y-3">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-500 flex items-center gap-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+                  <span>${ev.workloadLabel}</span>
+                </span>
+                <span class="font-bold text-red-700">Hạn: ${ev.deadline}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="toggleWishlist('${ev.id}')" class="py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all ${
+                  isSaved
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'bg-white border border-slate-300 text-slate-800 hover:border-ftu-red hover:text-ftu-red'
+                }">
+                  <i data-lucide="${isSaved ? 'check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
+                  <span>${isSaved ? 'Đã lưu giỏ' : 'Lưu cân nhắc'}</span>
+                </button>
+                <button onclick="openEventModal('${ev.id}')" class="py-2 px-3 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  <span>Xem chi tiết</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleWishlist(eventId) {
+      const idx = wishlistIds.indexOf(eventId);
+      if (idx > -1) {
+        wishlistIds.splice(idx, 1);
+        compareSelectedIds = compareSelectedIds.filter(id => id !== eventId);
+        showToast('Đã xóa hoạt động khỏi Giỏ hàng.');
+      } else {
+        wishlistIds.push(eventId);
+        if (compareSelectedIds.length < 3) {
+          compareSelectedIds.push(eventId);
+        }
+        showToast('Đã thêm vào Giỏ hàng hoạt động để so sánh!');
+      }
+      saveAppState();
+      updateBadges();
+      renderHubEvents();
+    }
+
+    function updateBadges() {
+      document.getElementById('cart-badge').innerText = wishlistIds.length;
+      document.getElementById('m-cart-badge').innerText = wishlistIds.length;
+    }
+
+    // =========================================================================
+    // 5. MODAL CHI TIẾT HOẠT ĐỘNG (TIMELINE + BOOKLET) & THƯ VIỆN CLB
+    // =========================================================================
+    let currentBookletPage = 0;
+    let currentModalEvent = null;
+
+    function openEventModal(eventId) {
+      const ev = eventsData.find(e => e.id === eventId);
+      if (!ev) return;
+      currentModalEvent = ev;
+      currentBookletPage = 0;
+
+      const matchScore = calculateMatchScore(ev);
+      document.getElementById('modal-event-type').innerText = ev.type;
+      document.getElementById('modal-event-match').innerText = `${matchScore}% Phù hợp hồ sơ`;
+
+      renderEventModalContent();
+      document.getElementById('event-detail-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderEventModalContent() {
+      const ev = currentModalEvent;
+      const isSaved = wishlistIds.includes(ev.id);
+
+      document.getElementById('modal-event-body').innerHTML = `
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-900 leading-snug">${ev.title}</h3>
+          <p class="text-sm font-semibold text-ftu-red mt-1">${ev.org}</p>
+        </div>
+
+        <!-- Key Metadata Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div>
+            <span class="text-slate-400 block">Deadline đăng ký</span>
+            <strong class="text-red-700 text-sm">${ev.deadline}</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block">Khung giờ dự kiến</span>
+            <strong class="text-slate-800">${ev.scheduleDay} • ${ev.scheduleTime.split(' ')[0]}</strong>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <span class="text-slate-400 block">Mức độ cam kết</span>
+            <strong class="text-slate-800">${ev.workloadLabel}</strong>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="space-y-2.5">
+          <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+            <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-ftu-red"></i>
+            <span>Timeline chi tiết hoạt động</span>
+          </h4>
+          <div class="space-y-2 pl-2 border-l-2 border-red-200 ml-1.5">
+            ${ev.timeline.map(step => `
+              <div class="relative pl-4 text-xs text-slate-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-ftu-red absolute -left-[21px] top-1"></span>
+                <span>${step}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Interactive Online Booklet Reader -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+              <i data-lucide="book-open-check" class="w-4 h-4 text-ftu-red"></i>
+              <span>Đọc nhanh Booklet trực tuyến (Không cần tải về)</span>
+            </h4>
+            <span class="text-xs font-semibold text-slate-500">Trang ${currentBookletPage + 1} / ${ev.bookletPages.length}</span>
+          </div>
+          <div class="p-4 rounded-xl bg-ftu-light border border-red-200 text-xs text-slate-800 leading-relaxed min-h-[90px] flex flex-col justify-between">
+            <p>${ev.bookletPages[currentBookletPage]}</p>
+            <div class="flex justify-end gap-2 pt-3">
+              <button onclick="changeBookletPage(-1)" ${currentBookletPage === 0 ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-white border border-red-200 text-ftu-red font-bold disabled:opacity-40">
+                ← Trang trước
+              </button>
+              <button onclick="changeBookletPage(1)" ${currentBookletPage === ev.bookletPages.length - 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded bg-ftu-red text-white font-bold disabled:opacity-40">
+                Trang sau →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <a href="${ev.fanpageUrl}" target="_blank" class="text-xs font-bold text-slate-600 hover:text-ftu-red flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Xem bài đăng gốc trên Fanpage CLB</span>
+          </a>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleWishlist('${ev.id}'); renderEventModalContent();" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-800 hover:border-ftu-red">
+              ${isSaved ? '✓ Đã nằm trong Giỏ hàng' : '+ Lưu vào Giỏ hàng'}
+            </button>
+            <button onclick="closeEventModal(); confirmEventToSchedule('${ev.id}');" class="px-4 py-2.5 rounded-xl bg-ftu-red hover:bg-ftu-crimson text-white font-bold text-xs shadow-sm">
+              Chốt đăng ký vào Lịch trình
+            </button>
+          </div>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function changeBookletPage(delta) {
+      if (!currentModalEvent) return;
+      const next = currentBookletPage + delta;
+      if (next >= 0 && next < currentModalEvent.bookletPages.length) {
+        currentBookletPage = next;
+        renderEventModalContent();
+      }
+    }
+
+    function closeEventModal() {
+      document.getElementById('event-detail-modal').classList.add('hidden');
+    }
+
+    function openClubLibraryModal() {
+      const grid = document.getElementById('club-library-grid');
+      grid.innerHTML = clubsLibrary.map(club => `
+        <div class="p-4 rounded-xl border border-slate-200 hover:border-red-300 bg-slate-50/70 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-ftu-red text-white font-extrabold text-xs">${club.code}</span>
+            <span class="text-[11px] font-semibold text-slate-500">${club.category}</span>
+          </div>
+          <h4 class="font-bold text-sm text-slate-900">${club.name}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${club.desc}</p>
+          <div class="text-[11px] space-y-1 pt-2 border-t border-slate-200/70">
+            <p><strong class="text-slate-800">Cơ cấu ban:</strong> ${club.departments}</p>
+            <p><strong class="text-ftu-red">Sự kiện nổi bật:</strong> ${club.signatureEvents}</p>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('club-library-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeClubLibraryModal() {
+      document.getElementById('club-library-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 6. RENDER TRANG HỒ SƠ CÁ NHÂN (PERSONAL PROFILE)
+    // =========================================================================
+    function renderProfileUI() {
+      // Render Strengths
+      document.getElementById('strength-tags').innerHTML = allSkills.map(skill => {
+        const active = userProfile.strengths.includes(skill);
+        return `
+          <button onclick="toggleProfileTag('strengths', '${skill}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+            active
+              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'
+          }">
+            ${active ? '✓ ' : '+ '}${skill}
+          </button>
+        `;
+      }).join('');
+
+      // Render Weaknesses
+      document.getElementById('weakness-tags').innerHTML = allSkills.map(skill => {
+        const active = userProfile.weaknesses.includes(skill);
+        return `
+          <button onclick="toggleProfileTag('weaknesses', '${skill}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+            active
+              ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-amber-400'
+          }">
+            ${active ? '★ ' : '+ '}${skill}
+          </button>
+        `;
+      }).join('');
+
+      // Render Domains
+      document.getElementById('domain-tags').innerHTML = allDomains.map(dom => {
+        const active = userProfile.domains.includes(dom);
+        return `
+          <button onclick="toggleProfileTag('domains', '${dom}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+            active
+              ? 'bg-ftu-red text-white border-ftu-red shadow-xs'
+              : 'bg-white text-slate-600 border-slate-200 hover:border-ftu-red'
+          }">
+            ${active ? '✓ ' : ''}${dom}
+          </button>
+        `;
+      }).join('');
+
+      // Render Goals
+      document.getElementById('goal-tags').innerHTML = allGoals.map(g => {
+        const active = userProfile.goals.includes(g.id);
+        return `
+          <div onclick="toggleProfileTag('goals', '${g.id}')" class="cursor-pointer p-3 rounded-xl border text-xs font-semibold flex items-center gap-2.5 transition-all ${
+            active
+              ? 'bg-ftu-light border-ftu-red text-ftu-red'
+              : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+          }">
+            <div class="w-4 h-4 rounded flex items-center justify-center border ${active ? 'bg-ftu-red border-ftu-red text-white' : 'border-slate-300'}">
+              ${active ? '✓' : ''}
+            </div>
+            <span>${g.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Render Exams
+      renderExamChips();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleProfileTag(category, value) {
+      const list = userProfile[category];
+      const idx = list.indexOf(value);
+      if (idx > -1) {
+        list.splice(idx, 1);
+      } else {
+        list.push(value);
+      }
+      renderProfileUI();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 6. PROFILE, CART, SMART SCHEDULE AND APP INITIALIZATION
+    // =========================================================================
+    const APP_STORAGE_KEY = 'pick-your-pace-ftu-v1';
+    const AUTH_STORAGE_KEY = 'pick-your-pace-accounts-v1';
+    const AUTH_SESSION_KEY = 'pick-your-pace-session-v1';
+    const PASSWORD_HASH_ITERATIONS = 120000;
+    let currentAccount = null;
+    let pendingAvatarDataUrl = null;
+    let toastTimeout;
+
+    function getStoredAccounts() {
+      try {
+        const value = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || '[]');
+        return Array.isArray(value) ? value.filter(account => account && account.id && account.email) : [];
+      } catch (error) {
+        console.warn('Không thể đọc danh sách tài khoản:', error);
+        return [];
+      }
+    }
+
+    function saveStoredAccounts(accounts) {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(accounts));
+    }
+
+    function normalizeEmail(value) { return String(value || '').trim().toLowerCase(); }
+
+    function createSalt() {
+      const bytes = new Uint8Array(16);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let index = 0; index < bytes.length; index++) bytes[index] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    function localDemoPasswordHash(password, salt) {
+      // Compatibility fallback for local-file previews only; this is not a secure password hash.
+      const source = `${salt}:${password}`;
+      let first = 0x811c9dc5;
+      let second = 0x9e3779b9;
+      for (let round = 0; round < 4096; round++) {
+        for (let index = 0; index < source.length; index++) {
+          const code = source.charCodeAt(index) + round;
+          first = Math.imul(first ^ code, 0x01000193) >>> 0;
+          second = (Math.imul(second ^ (code + first), 0x85ebca6b) + 0xc2b2ae35) >>> 0;
+        }
+      }
+      return `local-demo-${first.toString(16).padStart(8, '0')}${second.toString(16).padStart(8, '0')}`;
+    }
+
+    async function hashPassword(password, salt) {
+      if (!window.crypto || !window.crypto.subtle) {
+        return localDemoPasswordHash(password, salt);
+      }
+      const encoder = new TextEncoder();
+      const key = await window.crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await window.crypto.subtle.deriveBits({ name: 'PBKDF2', salt: encoder.encode(salt), iterations: PASSWORD_HASH_ITERATIONS, hash: 'SHA-256' }, key, 256);
+      return Array.from(new Uint8Array(bits), byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    function showAuthMessage(message, type = 'error') {
+      const box = document.getElementById('auth-status');
+      if (!box) return;
+      box.textContent = message;
+      box.className = `mb-4 p-3 rounded-xl text-xs font-semibold ${type === 'success' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200'}`;
+    }
+
+    function showAuthMode(mode) {
+      const isRegister = mode === 'register';
+      document.getElementById('auth-heading').textContent = isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
+      document.getElementById('login-form').classList.toggle('hidden', isRegister);
+      document.getElementById('register-form').classList.toggle('hidden', !isRegister);
+      document.getElementById('auth-tab-login').classList.toggle('auth-tab-active', !isRegister);
+      document.getElementById('auth-tab-register').classList.toggle('auth-tab-active', isRegister);
+      document.getElementById('auth-status').classList.add('hidden');
+    }
+
+    function getAccountDisplayName(account = currentAccount) {
+      if (!account) return 'Tài khoản';
+      const profile = account.profile || {};
+      return String(profile.fullName || account.email || 'Tài khoản').trim();
+    }
+
+    function getAccountHeaderLabel(account = currentAccount) {
+      if (!account) return 'Tài khoản';
+      const profile = account.profile || {};
+      const parts = [profile.fullName || account.email];
+      if (profile.cohort) parts.push(profile.cohort);
+      if (profile.major) parts.push(profile.major);
+      return parts.filter(Boolean).join(' • ');
+    }
+
+    function setInitials(element, name) {
+      if (!element) return;
+      const words = String(name || 'PY').trim().split(/\s+/).filter(Boolean);
+      element.textContent = words.length > 1 ? (words[0][0] + words[words.length - 1][0]).toUpperCase() : (words[0] || 'PY').slice(0, 2).toUpperCase();
+    }
+
+    function updateAccountUI() {
+      if (!currentAccount) return;
+      const profile = currentAccount.profile || {};
+      const name = getAccountDisplayName();
+      const headerLabel = getAccountHeaderLabel();
+      const headerName = document.getElementById('header-user-name');
+      const headerAccountName = document.getElementById('header-account-name');
+      const dropdownName = document.getElementById('account-dropdown-name');
+      const dropdownEmail = document.getElementById('account-dropdown-email');
+      if (headerName) headerName.textContent = headerLabel;
+      if (headerAccountName) headerAccountName.textContent = name;
+      if (dropdownName) dropdownName.textContent = name;
+      if (dropdownEmail) dropdownEmail.textContent = currentAccount.email;
+      const avatar = document.getElementById('header-avatar');
+      const initials = document.getElementById('header-avatar-initials');
+      if (profile.avatar) {
+        avatar.src = profile.avatar;
+        avatar.classList.remove('hidden');
+        initials.classList.add('hidden');
+      } else {
+        avatar.removeAttribute('src');
+        avatar.classList.add('hidden');
+        initials.classList.remove('hidden');
+        setInitials(initials, name);
+      }
+      const avatarName = document.getElementById('account-avatar-name');
+      if (avatarName) avatarName.textContent = name;
+      const preview = document.getElementById('account-avatar-preview');
+      const previewInitials = document.getElementById('account-avatar-initials');
+      if (preview && previewInitials) {
+        if (profile.avatar) {
+          preview.src = profile.avatar;
+          preview.classList.remove('hidden');
+          previewInitials.classList.add('hidden');
+        } else {
+          preview.removeAttribute('src');
+          preview.classList.add('hidden');
+          previewInitials.classList.remove('hidden');
+          previewInitials.classList.add('flex');
+          setInitials(previewInitials, name);
+        }
+      }
+    }
+
+    function renderAccountSettings() {
+      if (!currentAccount) return;
+      const profile = currentAccount.profile || {};
+      document.getElementById('account-full-name').value = profile.fullName || '';
+      document.getElementById('account-email').value = currentAccount.email || '';
+      document.getElementById('account-student-id').value = profile.studentId || '';
+      document.getElementById('account-phone').value = profile.phone || '';
+      document.getElementById('account-major').value = profile.major || '';
+      document.getElementById('account-cohort').value = profile.cohort || '';
+      document.getElementById('account-bio').value = profile.bio || '';
+      pendingAvatarDataUrl = profile.avatar || null;
+      updateAccountUI();
+    }
+
+    function toggleAccountMenu() {
+      const menu = document.getElementById('account-dropdown');
+      const trigger = document.getElementById('account-menu-trigger');
+      const willOpen = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function closeAccountMenu() {
+      const menu = document.getElementById('account-dropdown');
+      const trigger = document.getElementById('account-menu-trigger');
+      if (menu) menu.classList.add('hidden');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    async function handleRegister(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('register-name').value.trim();
+      const email = normalizeEmail(document.getElementById('register-email').value);
+      const password = document.getElementById('register-password').value;
+      const confirmation = document.getElementById('register-confirm').value;
+      if (fullName.length < 2) return showAuthMessage('Vui lòng nhập họ tên hợp lệ.');
+      if (password.length < 8) return showAuthMessage('Mật khẩu phải có ít nhất 8 ký tự.');
+      if (password !== confirmation) return showAuthMessage('Mật khẩu xác nhận chưa khớp.');
+      const accounts = getStoredAccounts();
+      if (accounts.some(account => normalizeEmail(account.email) === email)) return showAuthMessage('Email này đã được đăng ký. Hãy đăng nhập hoặc sử dụng email khác.');
+      const button = document.getElementById('register-submit');
+      button.disabled = true;
+      button.textContent = 'Đang tạo tài khoản...';
+      try {
+        const salt = createSalt();
+        const passwordHash = await hashPassword(password, salt);
+        const account = {
+          id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          email,
+          passwordSalt: salt,
+          passwordHash,
+          createdAt: new Date().toISOString(),
+          profile: { fullName, studentId: '', phone: '', major: '', cohort: '', bio: '', avatar: '' }
+        };
+        accounts.push(account);
+        saveStoredAccounts(accounts);
+        showAuthMessage('Tạo tài khoản thành công. Đang đăng nhập...', 'success');
+        document.getElementById('register-form').reset();
+        startAuthenticatedSession(account);
+      } catch (error) {
+        showAuthMessage(error.message || 'Không thể tạo tài khoản. Vui lòng thử lại.');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Tạo tài khoản';
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const email = normalizeEmail(document.getElementById('login-email').value);
+      const password = document.getElementById('login-password').value;
+      const account = getStoredAccounts().find(item => normalizeEmail(item.email) === email);
+      if (!account) return showAuthMessage('Không tìm thấy tài khoản với email này. Bạn cần đăng ký trước.');
+      const button = document.getElementById('login-submit');
+      button.disabled = true;
+      button.textContent = 'Đang đăng nhập...';
+      try {
+        const enteredHash = await hashPassword(password, account.passwordSalt);
+        if (enteredHash !== account.passwordHash) return showAuthMessage('Mật khẩu không chính xác. Vui lòng thử lại.');
+        document.getElementById('login-form').reset();
+        startAuthenticatedSession(account);
+      } catch (error) {
+        showAuthMessage(error.message || 'Không thể đăng nhập. Vui lòng thử lại.');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Đăng nhập';
+      }
+    }
+
+    function resetAppStateDefaults() {
+      userProfile = {
+        name: getAccountHeaderLabel(), personality: 'Người Chiến lược & Kết nối',
+        strengths: ['Tiếng Anh giao tiếp', 'Làm việc nhóm', 'Content Marketing'],
+        weaknesses: ['Giải Case', 'Excel & Phân tích dữ liệu', 'Public Speaking'],
+        domains: ['Kinh doanh & Giải Case', 'Marketing & Truyền thông'],
+        goals: ['case', 'network'], maxHoursPerWeek: 6,
+        exams: [
+          { id: 1, name: 'Thi Giữa kỳ Kinh tế vĩ mô', day: 'Thứ 6 (04/12)' },
+          { id: 2, name: 'Thi Giữa kỳ Nguyên lý Kế toán', day: 'Chủ nhật (06/12)' }
+        ]
+      };
+      wishlistIds = ['ev1', 'ev4'];
+      compareSelectedIds = ['ev1', 'ev4'];
+      confirmedSchedule = [
+        { id: 'conf-1', title: 'Họp định hướng dự án CLB FTU Zone', day: 'Thứ 4 (02/12)', time: '18:30 - 20:30', hours: 3, type: 'activity' },
+        { id: 'conf-2', title: 'Workshop: Data Analytics in Marketing', day: 'Thứ 5 (03/12)', time: '18:00 - 20:00', hours: 2, type: 'activity' }
+      ];
+    }
+
+    function startAuthenticatedSession(account) {
+      currentAccount = account;
+      if (!currentAccount.profile) currentAccount.profile = { fullName: account.email, studentId: '', phone: '', major: '', cohort: '', bio: '', avatar: '' };
+      localStorage.setItem(AUTH_SESSION_KEY, currentAccount.id);
+      resetAppStateDefaults();
+      loadAppState();
+      userProfile.name = getAccountHeaderLabel();
+      document.getElementById('auth-gate').classList.add('hidden');
+      updateAccountUI();
+      initializeApp();
+      saveAppState();
+    }
+
+    function logout() {
+      saveAppState();
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      currentAccount = null;
+      closeAccountMenu();
+      document.getElementById('auth-gate').classList.remove('hidden');
+      showAuthMode('login');
+      document.getElementById('login-form').reset();
+      showAuthMessage('Bạn đã đăng xuất thành công.', 'success');
+    }
+
+    function saveAccountProfile(event) {
+      event.preventDefault();
+      if (!currentAccount) return;
+      const fullName = document.getElementById('account-full-name').value.trim();
+      const email = normalizeEmail(document.getElementById('account-email').value);
+      if (fullName.length < 2) return showToast('Họ và tên cần có ít nhất 2 ký tự.');
+      if (!email) return showToast('Vui lòng nhập email hợp lệ.');
+      const accounts = getStoredAccounts();
+      if (accounts.some(account => account.id !== currentAccount.id && normalizeEmail(account.email) === email)) return showToast('Email này đã được tài khoản khác sử dụng.');
+      currentAccount.email = email;
+      currentAccount.profile = {
+        ...(currentAccount.profile || {}),
+        fullName,
+        studentId: document.getElementById('account-student-id').value.trim(),
+        phone: document.getElementById('account-phone').value.trim(),
+        major: document.getElementById('account-major').value.trim(),
+        cohort: document.getElementById('account-cohort').value.trim(),
+        bio: document.getElementById('account-bio').value.trim(),
+        avatar: pendingAvatarDataUrl || ''
+      };
+      saveStoredAccounts(accounts.map(account => account.id === currentAccount.id ? currentAccount : account));
+      userProfile.name = getAccountHeaderLabel();
+      updateAccountUI();
+      saveAppState();
+      showToast('Đã lưu thông tin tài khoản.');
+    }
+
+    function handleAvatarUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { showToast('Vui lòng chọn ảnh JPG, PNG hoặc WEBP.'); input.value = ''; return; }
+      if (file.size > 5 * 1024 * 1024) { showToast('Ảnh tối đa 5 MB.'); input.value = ''; return; }
+      const reader = new FileReader();
+      reader.onerror = () => showToast('Không thể đọc ảnh này.');
+      reader.onload = () => {
+        const image = new Image();
+        image.onerror = () => showToast('Tệp ảnh không hợp lệ.');
+        image.onload = () => {
+          const maxSide = 320;
+          const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const context = canvas.getContext('2d');
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          pendingAvatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const preview = document.getElementById('account-avatar-preview');
+          preview.src = pendingAvatarDataUrl;
+          preview.classList.remove('hidden');
+          document.getElementById('account-avatar-initials').classList.add('hidden');
+          showToast('Đã chọn ảnh. Nhấn “Lưu thay đổi” để cập nhật.');
+        };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeAccountAvatar() {
+      pendingAvatarDataUrl = null;
+      const preview = document.getElementById('account-avatar-preview');
+      preview.removeAttribute('src');
+      preview.classList.add('hidden');
+      const initials = document.getElementById('account-avatar-initials');
+      initials.classList.remove('hidden');
+      initials.classList.add('flex');
+      setInitials(initials, getAccountDisplayName());
+      const fileInput = document.getElementById('account-avatar-file');
+      if (fileInput) fileInput.value = '';
+      showToast('Ảnh sẽ được xóa sau khi bạn lưu thay đổi.');
+    }
+
+    function bootAuthentication() {
+      const sessionId = localStorage.getItem(AUTH_SESSION_KEY);
+      const account = getStoredAccounts().find(item => item.id === sessionId);
+      if (account) {
+        startAuthenticatedSession(account);
+      } else {
+        showAuthMode('login');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function getUserAppStorageKey() {
+      return currentAccount ? `${APP_STORAGE_KEY}:${currentAccount.id}` : null;
+    }
+
+    function saveAppState() {
+      try {
+        const storageKey = getUserAppStorageKey();
+        if (!storageKey) return;
+        localStorage.setItem(storageKey, JSON.stringify({
+          userProfile,
+          wishlistIds,
+          compareSelectedIds,
+          confirmedSchedule
+        }));
+      } catch (error) {
+        console.warn('Không thể lưu dữ liệu vào LocalStorage:', error);
+      }
+    }
+
+    function loadAppState() {
+      try {
+        const storageKey = getUserAppStorageKey();
+        if (!storageKey) return;
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.userProfile && typeof saved.userProfile === 'object') {
+          userProfile = {
+            ...userProfile,
+            ...saved.userProfile,
+            strengths: Array.isArray(saved.userProfile.strengths) ? saved.userProfile.strengths : userProfile.strengths,
+            weaknesses: Array.isArray(saved.userProfile.weaknesses) ? saved.userProfile.weaknesses : userProfile.weaknesses,
+            domains: Array.isArray(saved.userProfile.domains) ? saved.userProfile.domains : userProfile.domains,
+            goals: Array.isArray(saved.userProfile.goals) ? saved.userProfile.goals : userProfile.goals,
+            exams: Array.isArray(saved.userProfile.exams) ? saved.userProfile.exams : userProfile.exams,
+            maxHoursPerWeek: Math.min(15, Math.max(2, Number(saved.userProfile.maxHoursPerWeek) || userProfile.maxHoursPerWeek)),
+            quizAnswers: saved.userProfile.quizAnswers && typeof saved.userProfile.quizAnswers === 'object' ? saved.userProfile.quizAnswers : userProfile.quizAnswers
+          };
+        }
+        if (Array.isArray(saved.wishlistIds)) {
+          wishlistIds = [...new Set(saved.wishlistIds.filter(id => eventsData.some(ev => ev.id === id)))];
+        }
+        if (Array.isArray(saved.compareSelectedIds)) {
+          compareSelectedIds = [...new Set(saved.compareSelectedIds.filter(id => wishlistIds.includes(id)))].slice(0, 3);
+        }
+        if (Array.isArray(saved.confirmedSchedule)) {
+          confirmedSchedule = saved.confirmedSchedule.filter(item => item && item.id && item.title && item.day);
+        }
+      } catch (error) {
+        console.warn('Dữ liệu đã lưu không hợp lệ; hệ thống sẽ dùng dữ liệu mặc định.', error);
+      }
+    }
+
+    function parseDateLabel(label) {
+      const match = String(label || '').match(/(\d{2})\/(\d{2})/);
+      if (!match) return null;
+      const day = Number(match[1]);
+      const month = Number(match[2]);
+      const date = new Date(2026, month - 1, day);
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+
+    function parseDeadline(deadline) {
+      const match = String(deadline || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (!match) return null;
+      return new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]), 23, 59, 59, 999);
+    }
+
+    function parseTimeRange(value) {
+      const match = String(value || '').match(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/);
+      if (!match) return null;
+      return {
+        start: Number(match[1]) * 60 + Number(match[2]),
+        end: Number(match[3]) * 60 + Number(match[4])
+      };
+    }
+
+    function timeRangesOverlap(first, second) {
+      const a = parseTimeRange(first);
+      const b = parseTimeRange(second);
+      // If a time is missing, treat the item as conflicting rather than silently allowing a clash.
+      if (!a || !b) return true;
+      return a.start < b.end && b.start < a.end;
+    }
+
+    function renderExamChips() {
+      const container = document.getElementById('profile-exam-list');
+      if (!container) return;
+      container.innerHTML = userProfile.exams.map(ex => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs font-semibold">
+          <i data-lucide="calendar-alert" class="w-3.5 h-3.5 text-red-600"></i>
+          <span>${escapeHtml(ex.name)} (${escapeHtml(ex.day)})</span>
+          <button type="button" onclick="removeExamItem(${Number(ex.id)})" class="ml-1 text-red-400 hover:text-red-700 font-bold" aria-label="Xóa lịch thi">×</button>
+        </span>
+      `).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function evaluatePersonality() {
+      const answers = Object.fromEntries(['q1', 'q2', 'q3', 'q4', 'q5'].map(name => [
+        name,
+        document.querySelector(`input[name="${name}"]:checked`)?.value || ''
+      ]));
+
+      let title = 'Người Chiến lược & Kết nối (Strategic Connector)';
+      let desc = 'Bạn kết hợp tư duy phân tích, tinh thần làm việc nhóm và khả năng kết nối. Các cuộc thi Business Case, CLB học thuật hoặc workshop có lộ trình rõ ràng có thể phù hợp.';
+
+      if (answers.q2 === 'creative' && answers.q1 === 'team') {
+        title = 'Người Sáng tạo Truyền cảm hứng (Creative Catalyst)';
+        desc = 'Bạn thiên về ý tưởng mới và tương tác nhóm. Các hoạt động truyền thông, sự kiện, branding hoặc content là những hướng đáng cân nhắc.';
+      } else if (answers.q2 === 'logic' && answers.q1 === 'solo') {
+        title = 'Nhà Phân tích Độc lập (Analytical Thinker)';
+        desc = 'Bạn thích tư duy sâu và làm việc tự chủ. Các hoạt động phân tích dữ liệu, tài chính, nghiên cứu hoặc giải Case có thể phù hợp.';
+      } else if (answers.q3 === 'steady') {
+        title = 'Người Cân bằng Bền bỉ (Steady Pacer)';
+        desc = 'Bạn ưu tiên nhịp độ bền vững. Hãy cân nhắc một hoạt động dài hạn kết hợp workshop ngắn thay vì đăng ký quá nhiều chương trình cùng lúc.';
+      }
+
+      const roleHint = answers.q4 === 'front'
+        ? ' Bạn cũng hứng thú với vai trò đối ngoại hoặc thuyết trình.'
+        : answers.q4 === 'back'
+          ? ' Bạn có xu hướng phù hợp với vận hành, hậu cần hoặc chuyên môn.'
+          : '';
+      const depthHint = answers.q5 === 'deep'
+        ? ' Bạn ưu tiên đào sâu một vài lĩnh vực.'
+        : answers.q5 === 'broad'
+          ? ' Bạn muốn khám phá nhiều lĩnh vực khác nhau.'
+          : '';
+      desc += roleHint + depthHint;
+
+      userProfile.personality = title;
+      userProfile.quizAnswers = answers;
+      document.getElementById('personality-badge').innerText = title.split('(')[0].trim();
+      document.getElementById('personality-title').innerText = `Kết quả: ${title}`;
+      document.getElementById('personality-desc').innerText = desc;
+      saveAppState();
+    }
+
+    function addExamItem() {
+      const nameInput = document.getElementById('exam-name-input');
+      const dayInput = document.getElementById('exam-day-input');
+      const name = nameInput.value.trim();
+      if (!name) {
+        showToast('Vui lòng nhập tên môn thi trước khi thêm!');
+        nameInput.focus();
+        return;
+      }
+      userProfile.exams.push({ id: Date.now(), name, day: dayInput.value });
+      nameInput.value = '';
+      renderExamChips();
+      saveAppState();
+      if (document.getElementById('tab-schedule') && !document.getElementById('tab-schedule').classList.contains('hidden')) {
+        renderSmartSchedule();
+      }
+      showToast('Đã cập nhật lịch thi vào hệ thống cảnh báo!');
+    }
+
+    function removeExamItem(id) {
+      userProfile.exams = userProfile.exams.filter(ex => Number(ex.id) !== Number(id));
+      renderExamChips();
+      saveAppState();
+      renderSmartSchedule();
+      showToast('Đã xóa lịch thi.');
+    }
+
+    function saveProfileAndRecalculate() {
+      const sliderVal = Number.parseInt(document.getElementById('max-hours-slider').value, 10);
+      userProfile.maxHoursPerWeek = Number.isFinite(sliderVal) ? sliderVal : 6;
+      document.getElementById('max-hours-display').innerText = `${userProfile.maxHoursPerWeek} giờ / tuần`;
+      document.getElementById('summary-hours-text').innerText = `${userProfile.maxHoursPerWeek} giờ/tuần`;
+      updateHeaderPaceSummary();
+      saveAppState();
+      renderHubEvents();
+      renderSmartSchedule();
+      showToast('Đã lưu hồ sơ và cập nhật chỉ số phù hợp!');
+      switchTab('hub');
+    }
+
+    // =========================================================================
+    // 7. ACTIVITY CART, COMPARISON AND CV EXPORT
+    // =========================================================================
+    function renderCartAndComparison() {
+      const wishlistEvents = eventsData
+        .filter(ev => wishlistIds.includes(ev.id))
+        .map(ev => ({ ...ev, matchScore: calculateMatchScore(ev) }));
+
+      document.getElementById('wishlist-count').innerText = wishlistEvents.length;
+      const wishlistEl = document.getElementById('wishlist-container');
+
+      if (wishlistEvents.length === 0) {
+        wishlistEl.innerHTML = `
+          <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-2">
+            <p class="text-xs font-semibold text-slate-600">Giỏ hàng hoạt động đang trống</p>
+            <button onclick="switchTab('hub')" class="px-3 py-1.5 rounded-lg bg-ftu-red text-white text-xs font-bold">Quay lại Kênh thông tin để lưu</button>
+          </div>`;
+      } else {
+        wishlistEl.innerHTML = wishlistEvents.map(ev => {
+          const isChecked = compareSelectedIds.includes(ev.id);
+          return `
+            <div class="p-3.5 rounded-xl border transition-all ${isChecked ? 'border-ftu-red bg-ftu-light/40' : 'border-slate-200 bg-white'} space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                  <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCompareItem('${ev.id}')" class="mt-1 accent-ftu-red w-4 h-4 rounded cursor-pointer">
+                  <div>
+                    <span class="text-[11px] font-bold text-ftu-red">${ev.type} • ${ev.matchScore}% Phù hợp</span>
+                    <h4 class="font-bold text-xs sm:text-sm text-slate-900 leading-snug">${escapeHtml(ev.title)}</h4>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(ev.org)}</p>
+                  </div>
+                </label>
+                <button onclick="removeFromWishlist('${ev.id}')" class="text-slate-400 hover:text-red-600 p-1" title="Xóa khỏi giỏ" aria-label="Xóa khỏi giỏ">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
+                <span class="text-slate-600">Cam kết: <strong>${ev.hoursPerWeek}h/tuần</strong></span>
+                <button onclick="confirmEventToSchedule('${ev.id}')" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-ftu-red text-white font-bold transition-colors">Chốt vào lịch trình →</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      const selectedEvents = wishlistEvents.filter(ev => compareSelectedIds.includes(ev.id)).slice(0, 3);
+      const compContainer = document.getElementById('comparison-container');
+      const recBox = document.getElementById('comparison-recommendation');
+
+      if (selectedEvents.length < 2) {
+        compContainer.innerHTML = `
+          <div class="p-8 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">
+            Hãy tick chọn <strong>ít nhất 2 hoạt động</strong> ở danh sách bên trái để đặt lên bàn cân so sánh trực quan!
+          </div>`;
+        recBox.classList.add('hidden');
+      } else {
+        recBox.classList.remove('hidden');
+        compContainer.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs border border-slate-200 rounded-xl overflow-hidden">
+            <thead><tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="p-3 font-bold w-1/4">Tiêu chí so sánh</th>
+              ${selectedEvents.map(ev => `<th class="p-3 font-extrabold text-ftu-red">${escapeHtml(ev.title)}</th>`).join('')}
+            </tr></thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-3 font-bold text-slate-700 bg-slate-50">Thời gian & Deadline</td>
+                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">Hạn: <strong>${ev.deadline}</strong><br><span class="text-[11px] text-slate-500">${ev.scheduleDay} (${escapeHtml((parseTimeRange(ev.scheduleTime) && ev.scheduleTime.match(/\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}/)?.[0]) || 'Chưa cập nhật giờ')})</span></td>`).join('')}
+              </tr>
+              <tr><td class="p-3 font-bold text-slate-700 bg-slate-50">Khối lượng / Độ nặng</td>
+                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700 font-semibold">${escapeHtml(ev.workloadLabel)}</td>`).join('')}
+              </tr>
+              <tr><td class="p-3 font-bold text-slate-700 bg-slate-50">Kỹ năng rèn luyện</td>
+                ${selectedEvents.map(ev => `<td class="p-3 text-slate-700">${ev.skills.map(escapeHtml).join(', ')}</td>`).join('')}
+              </tr>
+              <tr><td class="p-3 font-bold text-slate-700 bg-slate-50">Độ khớp Hồ sơ</td>
+                ${selectedEvents.map(ev => `<td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">${ev.matchScore}% Match</span></td>`).join('')}
+              </tr>
+            </tbody>
+          </table>`;
+
+        const bestEvent = [...selectedEvents].sort((a, b) => b.matchScore - a.matchScore)[0];
+        recBox.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="lightbulb" class="w-5 h-5 text-ftu-red shrink-0 mt-0.5"></i>
+            <div class="text-xs space-y-1">
+              <p class="font-extrabold text-ftu-red text-sm">Gợi ý từ Pick Your Pace: Nên ưu tiên “${escapeHtml(bestEvent.title)}”</p>
+              <p class="text-slate-700 leading-relaxed">Hoạt động này đạt chỉ số <strong>${bestEvent.matchScore}% phù hợp</strong> với hồ sơ và mục tiêu của bạn, đồng thời giúp rèn luyện kỹ năng <strong>${bestEvent.skills.slice(0, 2).map(escapeHtml).join(' & ')}</strong>. Hãy cân nhắc cả thời gian thực tế trước khi đăng ký.</p>
+            </div>
+          </div>`;
+      }
+
+      const totalDrl = activityHistory.reduce((sum, item) => sum + Number(item.drl || 0), 0);
+      document.getElementById('total-drl').innerText = totalDrl;
+      document.getElementById('history-table-body').innerHTML = activityHistory.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-semibold text-slate-600">${escapeHtml(item.semester)}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(item.name)}</td>
+          <td class="py-3 px-4 text-slate-700">${escapeHtml(item.role)}</td>
+          <td class="py-3 px-4 text-slate-600">${escapeHtml(item.skills)}</td>
+          <td class="py-3 px-4 text-right font-extrabold text-emerald-700">+${Number(item.drl) || 0} ĐRL</td>
+        </tr>`).join('');
+      updateBadges();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleCompareItem(eventId) {
+      const index = compareSelectedIds.indexOf(eventId);
+      if (index >= 0) {
+        compareSelectedIds.splice(index, 1);
+      } else {
+        if (compareSelectedIds.length >= 3) {
+          showToast('Chỉ có thể so sánh tối đa 3 hoạt động cùng lúc.');
+          renderCartAndComparison();
+          return;
+        }
+        if (wishlistIds.includes(eventId)) compareSelectedIds.push(eventId);
+      }
+      saveAppState();
+      renderCartAndComparison();
+    }
+
+    function removeFromWishlist(eventId) {
+      wishlistIds = wishlistIds.filter(id => id !== eventId);
+      compareSelectedIds = compareSelectedIds.filter(id => id !== eventId);
+      saveAppState();
+      updateBadges();
+      renderCartAndComparison();
+      renderHubEvents();
+      showToast('Đã xóa khỏi danh sách cân nhắc.');
+    }
+
+    async function exportCVSummary() {
+      const summaryText = activityHistory.map(item => `- ${item.name} (${item.role} - ${item.semester}): ${item.skills}`).join('\n');
+      const output = `TÓM TẮT HOẠT ĐỘNG NGOẠI KHÓA FTU HCMC:\n${summaryText}`;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(output);
+        } else {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = output;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          if (!copied) throw new Error('Trình duyệt không hỗ trợ sao chép tự động.');
+        }
+        showToast('Đã sao chép bản tóm tắt hoạt động vào bộ nhớ tạm!');
+      } catch (error) {
+        console.error(error);
+        showToast('Không thể tự sao chép. Vui lòng thử lại trên HTTPS hoặc trình duyệt khác.');
+      }
+    }
+
+    // =========================================================================
+    // 8. SMART SCHEDULE AND CONFLICT DETECTION
+    // =========================================================================
+    function confirmEventToSchedule(eventId) {
+      const event = eventsData.find(item => item.id === eventId);
+      if (!event) return;
+
+      if (confirmedSchedule.some(item => item.eventId === event.id || item.title === event.title)) {
+        showToast('Hoạt động này đã có trong lịch trình cá nhân của bạn!');
+        switchTab('schedule');
+        return;
+      }
+
+      // An exam is treated as a full-day commitment because no exam time is entered.
+      const examConflict = userProfile.exams.find(exam => exam.day === event.scheduleDay);
+      const activityConflicts = confirmedSchedule.filter(item =>
+        item.day === event.scheduleDay && timeRangesOverlap(item.time, event.scheduleTime)
+      );
+      const currentHours = confirmedSchedule.reduce((sum, item) => sum + (Number(item.hours) || 0), 0);
+      const projectedHours = currentHours + (Number(event.hoursPerWeek) || 0);
+      const maxHours = Math.max(1, Number(userProfile.maxHoursPerWeek) || 6);
+      const isOverload = projectedHours > maxHours;
+
+      if (examConflict || activityConflicts.length || isOverload) {
+        const warningReasons = [];
+        if (examConflict) {
+          warningReasons.push(`• <strong>Trùng ngày thi:</strong> Hoạt động diễn ra vào <strong>${escapeHtml(event.scheduleDay)}</strong>, cùng ngày với <strong>${escapeHtml(examConflict.name)}</strong>.`);
+        }
+        if (activityConflicts.length) {
+          const conflictNames = activityConflicts.map(item => escapeHtml(item.title)).join(', ');
+          warningReasons.push(`• <strong>Trùng khung giờ:</strong> Thời gian của hoạt động này chồng lấn với <strong>${conflictNames}</strong>.`);
+        }
+        if (isOverload) {
+          const percentage = Math.round((projectedHours / maxHours) * 100);
+          warningReasons.push(`• <strong>Vượt ngưỡng chịu tải (${percentage}%):</strong> Tổng cam kết dự kiến là <strong>${projectedHours}h/tuần</strong>, cao hơn giới hạn ${maxHours}h/tuần.`);
+        }
+
+        document.getElementById('conflict-modal-message').innerHTML = warningReasons.join('<br>');
+        document.getElementById('force-confirm-btn').onclick = () => {
+          closeConflictModal();
+          finalizeAddSchedule(event);
+        };
+        document.getElementById('conflict-alert-modal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      } else {
+        finalizeAddSchedule(event);
+      }
+    }
+
+    function finalizeAddSchedule(event) {
+      if (!event) return;
+      confirmedSchedule.push({
+        id: `conf-${Date.now()}`,
+        eventId: event.id,
+        title: event.title,
+        day: event.scheduleDay,
+        time: (event.scheduleTime.match(/\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}/) || [event.scheduleTime])[0],
+        hours: Number(event.hoursPerWeek) || 0,
+        type: 'activity'
+      });
+      saveAppState();
+      updateHeaderPaceSummary();
+      showToast(`Đã thêm “${event.title}” vào lịch trình cá nhân!`);
+      switchTab('schedule');
+    }
+
+    function closeConflictModal() {
+      document.getElementById('conflict-alert-modal').classList.add('hidden');
+    }
+
+    function updateHeaderPaceSummary() {
+      const used = confirmedSchedule.reduce((sum, item) => sum + (Number(item.hours) || 0), 0);
+      const maxHours = Math.max(1, Number(userProfile.maxHoursPerWeek) || 6);
+      const summary = `Nhịp độ: ${used}/${maxHours} giờ tuần này`;
+      const header = document.getElementById('header-pace-summary');
+      if (header) header.innerText = summary;
+      const summaryHours = document.getElementById('summary-hours-text');
+      if (summaryHours) summaryHours.innerText = `${maxHours} giờ/tuần`;
+      const slider = document.getElementById('max-hours-slider');
+      if (slider) slider.value = String(maxHours);
+      const sliderDisplay = document.getElementById('max-hours-display');
+      if (sliderDisplay) sliderDisplay.innerText = `${maxHours} giờ / tuần`;
+    }
+
+    function renderSmartSchedule() {
+      const usedHours = confirmedSchedule.reduce((sum, item) => sum + (Number(item.hours) || 0), 0);
+      const maxHours = Math.max(1, Number(userProfile.maxHoursPerWeek) || 6);
+      const percentage = Math.round((usedHours / maxHours) * 100);
+
+      document.getElementById('pace-used-hours').innerText = `${usedHours} giờ`;
+      document.getElementById('pace-max-hours').innerText = `${maxHours} giờ`;
+      const bar = document.getElementById('pace-progress-bar');
+      const badge = document.getElementById('pace-status-badge');
+      const warnBox = document.getElementById('pace-warning-box');
+      const warnTitle = document.getElementById('pace-warning-title');
+      const warnDesc = document.getElementById('pace-warning-desc');
+      bar.style.width = `${Math.min(100, percentage)}%`;
+
+      if (percentage >= 100) {
+        bar.className = 'h-full rounded-full bg-red-600 transition-all duration-500';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800';
+        badge.innerText = `Quá tải (${percentage}%)`;
+        warnBox.className = 'p-4 rounded-xl bg-red-50 border border-red-200 flex items-start gap-3';
+        warnTitle.className = 'font-bold text-sm text-red-900';
+        warnTitle.innerText = `Cảnh báo: Bạn đã sử dụng ${percentage}% quỹ thời gian tuần này.`;
+        warnDesc.className = 'text-xs text-red-800';
+        warnDesc.innerText = 'Hãy cân nhắc giảm bớt cam kết hoặc điều chỉnh giới hạn thời gian trước khi nhận thêm hoạt động.';
+      } else if (percentage >= 75) {
+        bar.className = 'h-full rounded-full bg-amber-500 transition-all duration-500';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        badge.innerText = `Cận ngưỡng (${percentage}%)`;
+        warnBox.className = 'p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3';
+        warnTitle.className = 'font-bold text-sm text-amber-900';
+        warnTitle.innerText = `Bạn đã sử dụng ${percentage}% quỹ thời gian tuần này.`;
+        warnDesc.className = 'text-xs text-amber-800';
+        warnDesc.innerText = 'Bạn nên kiểm tra lịch học và lịch thi trước khi nhận thêm các hoạt động dài hạn.';
+      } else {
+        bar.className = 'h-full rounded-full bg-emerald-500 transition-all duration-500';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        badge.innerText = `Nhịp độ an toàn (${percentage}%)`;
+        warnBox.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3';
+        warnTitle.className = 'font-bold text-sm text-emerald-900';
+        warnTitle.innerText = `Bạn đang sử dụng ${percentage}% quỹ thời gian tuần này.`;
+        warnDesc.className = 'text-xs text-emerald-800';
+        warnDesc.innerText = 'Bạn vẫn còn khoảng trống thời gian. Hãy duy trì nhịp độ phù hợp với lịch học của mình.';
+      }
+
+      // Dynamic reminders: calculate the nearest deadline instead of showing a fixed "24 hours" message.
+      const now = new Date();
+      const upcomingDeadlines = eventsData
+        .map(event => ({ ...event, deadlineDate: parseDeadline(event.deadline) }))
+        .filter(event => event.deadlineDate && event.deadlineDate >= now)
+        .sort((a, b) => a.deadlineDate - b.deadlineDate);
+      const nearestDeadline = upcomingDeadlines[0];
+      const deadlineReminder = nearestDeadline
+        ? (() => {
+            const hoursLeft = Math.max(1, Math.ceil((nearestDeadline.deadlineDate - now) / 3600000));
+            const remaining = hoursLeft >= 24 ? `Còn ${Math.ceil(hoursLeft / 24)} ngày` : `Còn khoảng ${hoursLeft} giờ`;
+            return `<div class="p-3 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-xs"><span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] shrink-0 mt-0.5">DEADLINE</span><div><p class="font-bold text-slate-900">${escapeHtml(nearestDeadline.title)}</p><p class="text-slate-600">${remaining} đến hạn ${nearestDeadline.deadline}.</p></div></div>`;
+          })()
+        : `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">Hiện không còn deadline sắp tới trong danh sách hoạt động mẫu.</div>`;
+
+      const upcomingExams = userProfile.exams
+        .map(exam => ({ ...exam, date: parseDateLabel(exam.day) }))
+        .filter(exam => exam.date)
+        .sort((a, b) => a.date - b.date);
+      const examReminder = upcomingExams.length
+        ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-xs"><span class="px-2 py-0.5 rounded bg-amber-500 text-white font-bold text-[10px] shrink-0 mt-0.5">THI CỬ</span><div><p class="font-bold text-slate-900">${escapeHtml(upcomingExams[0].name)}</p><p class="text-slate-600">Dự kiến: ${escapeHtml(upcomingExams[0].day)}.</p></div></div>`
+        : `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">Bạn chưa thêm lịch thi nào.</div>`;
+      document.getElementById('smart-reminders-list').innerHTML = deadlineReminder + examReminder;
+
+      const weekDays = [
+        'Thứ 3 (01/12)', 'Thứ 4 (02/12)', 'Thứ 5 (03/12)',
+        'Thứ 6 (04/12)', 'Thứ 7 (05/12)', 'Chủ nhật (06/12)', 'Thứ 2 (07/12)'
+      ];
+      document.getElementById('weekly-calendar-grid').innerHTML = weekDays.map(day => {
+        const dayExams = userProfile.exams.filter(exam => exam.day === day);
+        const dayActivities = confirmedSchedule.filter(activity => activity.day === day);
+        const isFree = dayExams.length === 0 && dayActivities.length === 0;
+        const dayParts = day.match(/^(.+?)\s+\((\d{2}\/\d{2})\)$/);
+        const weekday = dayParts ? dayParts[1] : day;
+        const dateLabel = dayParts ? dayParts[2] : '';
+
+        return `
+          <div class="rounded-xl border ${dayExams.length ? 'border-red-300 bg-red-50/30' : 'border-slate-200 bg-slate-50/50'} p-3 flex flex-col justify-between min-h-[175px]">
+            <div class="space-y-2">
+              <div class="text-xs font-extrabold text-slate-800 pb-1.5 border-b border-slate-200 flex justify-between items-center">
+                <span>${weekday}</span><span class="text-[10px] font-semibold text-slate-400">${dateLabel}</span>
+              </div>
+              ${dayExams.map(exam => `<div class="p-2 rounded-lg bg-red-600 text-white text-[11px] font-bold shadow-xs"><span class="block text-[9px] uppercase tracking-wider text-red-200">Lịch thi FTU</span>${escapeHtml(exam.name)}</div>`).join('')}
+              ${dayActivities.map(activity => `
+                <div class="p-2 rounded-lg bg-slate-800 text-white text-[11px] space-y-1 relative group">
+                  <div class="flex justify-between items-center text-[10px] text-slate-300"><span>${escapeHtml(activity.time)} (${Number(activity.hours) || 0}h)</span><button onclick="removeConfirmedActivity('${String(activity.id).replace(/'/g, '')}')" class="text-red-300 hover:text-white font-bold" title="Hủy lịch" aria-label="Hủy lịch">×</button></div>
+                  <p class="font-bold leading-snug">${escapeHtml(activity.title)}</p>
+                </div>`).join('')}
+              ${isFree ? `<div class="p-2.5 rounded-lg bg-emerald-50 border border-dashed border-emerald-300 text-emerald-700 text-[11px] text-center mt-4">Trống lịch • Có thể thư giãn hoặc tham gia một workshop nhẹ</div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      // Only suggest short activities on days without an exam or a time-overlapping commitment.
+      const gapSuggestions = eventsData.filter(event => {
+        if (event.hoursPerWeek > 2) return false;
+        if (confirmedSchedule.some(item => item.eventId === event.id || item.title === event.title)) return false;
+        if (userProfile.exams.some(exam => exam.day === event.scheduleDay)) return false;
+        return !confirmedSchedule.some(item => item.day === event.scheduleDay && timeRangesOverlap(item.time, event.scheduleTime));
+      });
+      const suggestionsContainer = document.getElementById('gap-suggestions-grid');
+      suggestionsContainer.innerHTML = gapSuggestions.length ? gapSuggestions.map(event => `
+        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Khớp lịch trống: ${event.scheduleDay}</span><span class="font-bold text-slate-600">${event.hoursPerWeek}h</span></div>
+            <h4 class="font-bold text-xs text-slate-900">${escapeHtml(event.title)}</h4><p class="text-[11px] text-slate-500">${escapeHtml(event.org)}</p>
+          </div>
+          <button onclick="confirmEventToSchedule('${event.id}')" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors">+ Thêm nhanh vào lịch trình</button>
+        </div>`).join('') : `<div class="col-span-full p-5 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">Chưa có hoạt động ngắn hạn nào khớp với các khoảng trống hiện tại.</div>`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function removeConfirmedActivity(id) {
+      confirmedSchedule = confirmedSchedule.filter(activity => String(activity.id) !== String(id));
+      saveAppState();
+      updateHeaderPaceSummary();
+      renderSmartSchedule();
+      showToast('Đã hủy hoạt động khỏi lịch trình tuần.');
+    }
+
+    // =========================================================================
+    // 9. TOAST NOTIFICATION AND STARTUP
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const messageElement = document.getElementById('toast-message');
+      if (!toast || !messageElement) return;
+      messageElement.innerText = String(message);
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+    }
+
+    function initializeApp() {
+      if (!currentAccount) return;
+      updateAccountUI();
+      updateBadges();
+      updateHeaderPaceSummary();
+      if (userProfile.quizAnswers) {
+        Object.entries(userProfile.quizAnswers).forEach(([name, value]) => {
+          const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+          if (input) input.checked = true;
+        });
+      }
+      document.getElementById('max-hours-slider').value = String(userProfile.maxHoursPerWeek);
+      document.getElementById('max-hours-display').innerText = `${userProfile.maxHoursPerWeek} giờ / tuần`;
+      document.getElementById('summary-hours-text').innerText = `${userProfile.maxHoursPerWeek} giờ/tuần`;
+      evaluatePersonality();
+      renderHubEvents();
+      renderProfileUI();
+      renderCartAndComparison();
+      renderSmartSchedule();
+      renderAccountSettings();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootAuthentication, { once: true });
+    } else {
+      bootAuthentication();
+    }
+  </script>
+</body>
+</html>
